@@ -1,0 +1,9 @@
+main { padding: 12px; }
+.total { font-size: 48px; font-weight: 700; margin: 0 0 8px; }
+.dice { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.die {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid var(--c-line); border-radius: var(--radius); background: var(--c-bg2);
+  font-size: 20px; font-weight: 600;
+}
+.mute { color: var(--c-mute); }

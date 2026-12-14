@@ -1,0 +1,12 @@
+mcp-app-kit
+Copyright 2026 The mcp-app-kit authors.
+https://github.com/cunicopia-dev/mcp-app-kit
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Under the license, anyone redistributing mcp-app-kit or a work built on it must
+keep this NOTICE file (or its attribution notices) with their distribution.
+
+Dependencies installed separately, not bundled:
+  vite-plugin-singlefile - MIT license
+  vite (peer) - MIT license
+  @modelcontextprotocol/sdk (peer) - MIT license
