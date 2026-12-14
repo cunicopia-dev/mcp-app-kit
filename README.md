@@ -3,15 +3,16 @@
 Build MCP Apps with Vite: interactive pages that Claude and ChatGPT render
 inside the chat when your MCP server's tool runs.
 
-- **A small bridge** (`window.McpApp`, about 15 KB unminified, no dependencies). It speaks
+- **A small bridge** (`window.McpApp`, about 18 KB unminified, no dependencies). It speaks
   the host's protocol, so your page never holds a token.
 - **A local dev host.** It runs your page the way a real host does, with tool
   calls going to your real MCP server, so you don't have to reconnect a
-  connector after every change.
+  connector after every change. Before the server exists, mock tools answer.
 - **Single-file builds.** `vite build` makes one HTML file with everything
   inlined, ready to serve as a `ui://` resource.
-- **Server helpers** for `@modelcontextprotocol/sdk`: register the page, point
-  a tool at it, and declare what the page may reach.
+- **Server helpers** for `@modelcontextprotocol/sdk`: register a tool and the
+  page it opens in one call, and declare what the page may reach.
+- **React hooks** in `mcp-app-kit/react`, and a React template.
 
 The official [MCP Apps SDK](https://github.com/modelcontextprotocol/ext-apps)
 covers the protocol in full. This kit is the smaller, opinionated path from
@@ -21,12 +22,13 @@ whose apps run in Claude Desktop.
 ## Start
 
 ```bash
-npx mcp-app-kit init my-app
+npx mcp-app-kit init my-app                    # or: --template react
 cd my-app && npm install
 npm run dev
 ```
 
-Open the dev host URL it prints. Point it at your MCP server in
+Open the dev host URL it prints. The new app answers tool calls from mock
+tools, so it works before you have a server. Point it at your MCP server in
 `vite.config.ts`, either over HTTP or by starting it over stdio:
 
 ```ts
@@ -58,45 +60,118 @@ const roll = await McpApp.json('reroll', { sides: 20, count: 2 }, { timeoutMs: 1
 | `json(tool, args)` | `call` that throws on a tool error and returns `structuredContent`, or parsed JSON text. |
 | `tell(text)` | Tell the model what the user just did, so its next turn matches the screen. |
 | `message(text)` | Post a message into the chat as the user. |
-| `fullscreen()`, `inline()`, `openLink(url)` | Ask the host. |
-| `on(event, fn)` | `context`, `theme`, `displaymode`, `result`, `input`, `busy`, `visibility`, `teardown`, `error`. |
+| `fullscreen()`, `inline()`, `openLink(url)`, `close()` | Ask the host. |
+| `download(name, text, type?)`, `downloadFile(contents)` | Offer the user a file. |
+| `listTools()`, `readResource(uri)`, `log(level, data)` | The server's tools and resources, and the host's log, through the host. |
+| `result()`, `input()`, `host()` | The last tool result and input the host sent, and what the host said at `init` (name, capabilities). |
+| `on(event, fn)` | `context`, `theme`, `displaymode`, `result`, `input`, `partial`, `cancelled`, `busy`, `visibility`, `teardown`, `error`. |
 | `capabilities()`, `probe()` | What the device has, and what the host's sandbox actually lets work (WebAssembly, workers, WebGPU). |
 | `el(tag, attrs, kids)` | A DOM builder that sets text, never markup, so data can't become HTML. |
 
 The base stylesheet maps the host's theme variables to `--c-bg`, `--c-fg`,
 `--c-accent` and friends, in light and dark.
 
+## React
+
+`mcp-app-kit/react` wraps the bridge in hooks. React is an optional peer
+dependency; `npx mcp-app-kit init my-app --template react` sets it up.
+
+```tsx
+import { useCall, useHostTheme, useMcpApp, useToolResult } from 'mcp-app-kit/react'
+
+function App() {
+  const { ready, error } = useMcpApp('weather')          // the handshake, once per page
+  const { data } = useToolResult<Forecast>()             // the result that opened the app
+  const refresh = useCall<Forecast>('get_forecast')      // refresh.run(args), .data, .loading, .error
+  const theme = useHostTheme()                           // 'light' | 'dark'
+
+  if (!ready) return <p>{error ? error.message : 'Connecting…'}</p>
+  const shown = refresh.data ?? data
+  return <button disabled={refresh.loading} onClick={() => refresh.run({ city: shown?.city })}>Refresh</button>
+}
+```
+
+| | |
+|---|---|
+| `useMcpApp(name)` | Starts the handshake (once, however many components call it) and returns `{ ready, error, context, app }`. |
+| `useToolResult<T>()` | `{ result, data, input, partialInput, cancelled }` from the host. Works in components that mount late. |
+| `useCall<T>(tool, opts?)` | `{ run, data, error, loading, reset }`. Only the latest run's answer is kept. |
+| `useHostTheme()`, `useDisplayMode()`, `useHostContext()` | The host context, live. |
+
 ## The server
+
+```ts
+import { registerAppTool } from 'mcp-app-kit/server'
+
+// The tool and the ui:// page it opens, in one call.
+registerAppTool(server, {
+  name: 'roll_dice',
+  description: 'Roll some dice and show them to the user',
+  inputSchema: { sides: z.number().default(6), count: z.number().default(2) },
+  app: {
+    uri: 'ui://dice/app.html',
+    html: () => readFileSync('dist/index.html', 'utf8'),
+    csp: { connectDomains: [] },                // nothing reachable unless listed
+  },
+  handler: async ({ sides, count }) => ({ content: [/* ... */], structuredContent: { /* ... */ } }),
+})
+```
+
+Tools that share an app pass the same `app`; the page is registered once.
+`visibility: ['app']` hides a tool from the model while the app can still call
+it. The lower-level pieces are still there:
 
 ```ts
 import { registerApp, uiMeta } from 'mcp-app-kit/server'
 
-registerApp(server, {
-  uri: 'ui://dice/app.html',
-  name: 'Dice',
-  html: () => readFileSync('dist/index.html', 'utf8'),
-  csp: { connectDomains: [] },                  // nothing reachable unless listed
-})
-
+registerApp(server, { uri: 'ui://dice/app.html', name: 'Dice', html })
 server.registerTool('roll_dice', { /* ... */ _meta: uiMeta('ui://dice/app.html') }, handler)
-
-// A tool only the app can call, hidden from the model:
 server.registerTool('reroll', { /* ... */ _meta: uiMeta(undefined, { visibility: ['app'] }) }, handler)
 ```
+
+The app options also take `permissions` (`camera`, `microphone`,
+`geolocation`, `clipboardWrite`), `domain` and `prefersBorder`. Each helper
+writes the MCP Apps keys and the `openai/*` keys ChatGPT reads.
+`uiCapability(clientCapabilities)` says whether the connected client renders
+apps, so a tool can fall back to plain text.
 
 Not using Vite? `withBridge(html)` puts the bridge into any page.
 
 ## The dev host
 
 - **Run a tool as the model would.** Pick a tool, give it arguments, and the
-  dev host sends the input and the result to your page.
+  dev host sends the input and the result to your page. It remembers the last
+  arguments per tool, and **Save** keeps named presets. After a reload it sends
+  the last run again, so the page isn't empty.
 - **Tool calls, diagnostics and messages to the model** are logged. Errors,
   failed assets and CSP violations inside the frame show up here instead of
   disappearing.
 - **Theme and fullscreen** switches send the same notifications a host does.
-- **Strict sandbox** runs your last build in an opaque-origin frame, exactly
-  as hosts do. Keep `vite build --watch` running beside it. The default mode
-  runs the live dev page instead, so hot reload and devtools work.
+- **Strict sandbox** runs the built single file in an opaque-origin frame,
+  exactly as hosts do. While it's on, the plugin rebuilds on save and the dev
+  host reloads the frame. The default mode runs the live dev page instead, so
+  hot reload and devtools work.
+
+### Mock mode
+
+Build the page before the server exists. Mock tools answer in the dev host;
+everything else goes to `server`, if you set one.
+
+```ts
+mcpApp({
+  mock: {
+    tools: {
+      get_forecast: { city: 'Oslo', high: 4, low: -2 },             // a fixture: the tool's data
+      search: async ({ q }) => ({ hits: [`${q} one`, `${q} two`] }), // a function of the arguments
+      broken: () => { throw new Error('upstream timeout') },        // becomes an isError result
+    },
+  },
+})
+```
+
+An object becomes `structuredContent` and JSON text; a string becomes text; a
+value with a `content` array is used as the whole tool result. A mock wins over
+a server tool of the same name, so delete each mock as the real tool lands.
 
 ## Lessons built in
 
@@ -109,6 +184,9 @@ Not using Vite? `withBridge(html)` puts the bridge into any page.
   so another frame can't resolve your calls.
 - **`probe()`, not feature tests.** A host's sandbox can block WebAssembly or
   workers that exist on paper.
+- **Don't rely on `<form>` submit.** In a frame sandboxed without
+  `allow-forms`, the browser never fires `submit`. Handle the button's click
+  and the Enter key instead.
 
 ## Try the example
 
@@ -116,6 +194,14 @@ Not using Vite? `withBridge(html)` puts the bridge into any page.
 npm install
 npm run example        # builds examples/dice and serves MCP at http://127.0.0.1:3001/mcp (PORT=... to change)
 npx vite examples/dice # the dev host for it
+```
+
+## Tests
+
+```bash
+npm test               # unit tests (node:test)
+npm run test:browser   # Playwright, Chromium: the dice example and the React template, dev and strict
+npm run test:templates # pack, install the tarball, scaffold each template, typecheck and build
 ```
 
 ## License
