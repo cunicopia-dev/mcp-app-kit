@@ -5,7 +5,9 @@ An MCP App page, made with [mcp-app-kit](https://github.com/cunicopia-dev/mcp-ap
 ```bash
 npm install
 npm run dev      # open the dev host URL it prints
-npm run build    # dist/index.html: one file, serve it with registerApp()
+npm run build    # dist/index.html: one file, serve it with registerAppTool()
 ```
 
-Set the MCP server the dev host talks to in `vite.config.ts`.
+Until you have an MCP server, the dev host answers tool calls from the `mock`
+tools in `vite.config.ts`. Point it at your server with `server: { url }`, or
+run `MCP_URL=http://127.0.0.1:3001/mcp npm run dev`.

@@ -132,3 +132,45 @@ test('tell, message, openLink and display mode use the protocol methods', () => 
   assert.equal(h.last('ui/open-link').params.url, 'https://example.com')
   assert.equal(h.last('ui/request-display-mode').params.mode, 'fullscreen')
 })
+
+test('init is sent once; host info and capabilities are kept', async () => {
+  const h = host()
+  const a = h.app.init('d')
+  const b = h.app.init('d')
+  assert.equal(h.sent.filter((m) => m.method === 'ui/initialize').length, 1)
+  h.reply('ui/initialize', { protocolVersion: '2026-01-26', hostInfo: { name: 'H', version: '1' }, hostCapabilities: { downloadFile: {} }, hostContext: {} })
+  await Promise.all([a, b])
+  assert.equal(h.app.host().info.name, 'H')
+  assert.ok(h.app.host().capabilities.downloadFile)
+})
+
+test('partial input, cancellation and the last result are delivered and kept', () => {
+  const h = host()
+  const got = []
+  h.app.init('d', { partial: (a) => got.push(['partial', a.q]), cancelled: (r) => got.push(['cancelled', r]) })
+  h.app.on('partial', () => got.push(['event']))
+  assert.equal(h.app.result(), null)
+  h.deliver({ method: 'ui/notifications/tool-input-partial', params: { arguments: { q: 'ab' } } })
+  h.deliver({ method: 'ui/notifications/tool-cancelled', params: { reason: 'user' } })
+  h.deliver({ method: 'ui/notifications/tool-input', params: { arguments: { q: 'abc' } } })
+  h.deliver({ method: 'ui/notifications/tool-result', params: { structuredContent: { n: 1 } } })
+  assert.deepEqual(got, [['partial', 'ab'], ['event'], ['cancelled', 'user']])
+  assert.equal(h.app.partialInput().q, 'ab')
+  assert.equal(h.app.input().q, 'abc')
+  assert.equal(h.app.result().structuredContent.n, 1)
+})
+
+test('download, close, resources, tools and logging use the protocol methods', () => {
+  const h = host()
+  h.app.download('a.csv', 'x,y', 'text/csv'); h.app.close(); h.app.readResource('ui://x'); h.app.listTools(); h.app.log('info', { a: 1 })
+  h.app.tell('saw it', { id: 7 })
+  const d = h.last('ui/download-file').params.contents[0]
+  assert.equal(d.type, 'resource')
+  assert.equal(d.resource.text, 'x,y')
+  assert.equal(d.resource.mimeType, 'text/csv')
+  assert.ok(h.last('ui/notifications/request-teardown'))
+  assert.equal(h.last('resources/read').params.uri, 'ui://x')
+  assert.ok(h.last('tools/list'))
+  assert.equal(h.last('notifications/message').params.level, 'info')
+  assert.equal(h.last('ui/update-model-context').params.structuredContent.id, 7)
+})
