@@ -22,11 +22,13 @@ export function App() {
       {shown
         ? <p className="big">{shown.greeting}, {shown.name}!</p>
         : <p className="mute">Waiting for a tool result. In the dev host, pick get_greeting and press Run.</p>}
-      <form className="row" onSubmit={(e) => { e.preventDefault(); greet.run({ name }) }}>
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" aria-label="Name" />
-        <button className="primary" disabled={greet.loading}>{greet.loading ? 'Greeting…' : 'Greet'}</button>
-        <button type="button" onClick={() => app.tell(`The user is looking at a greeting for ${shown?.name ?? 'nobody yet'}.`)}>Tell the model</button>
-      </form>
+      {/* No <form>: hosts sandbox the frame, often without allow-forms, and then submit never fires. */}
+      <div className="row">
+        <input value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') greet.run({ name }) }}
+          placeholder="Your name" aria-label="Name" />
+        <button className="primary" disabled={greet.loading} onClick={() => greet.run({ name })}>{greet.loading ? 'Greeting…' : 'Greet'}</button>
+        <button onClick={() => app.tell(`The user is looking at a greeting for ${shown?.name ?? 'nobody yet'}.`)}>Tell the model</button>
+      </div>
       {greet.error && <p className="bad">{greet.error.code}: {greet.error.message}</p>}
       <p className="mute small">Theme: {theme}</p>
     </>

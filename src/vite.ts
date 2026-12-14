@@ -121,6 +121,7 @@ export default function mcpApp(opts: McpAppOptions = {}): Plugin[] {
         const w: any = await build({
           root: config.root,
           configFile: config.configFile ?? false,
+          // NODE_ENV stays as the dev server set it, so libraries like React keep their dev warnings here.
           mode: 'production',
           logLevel: 'warn',
           clearScreen: false,
@@ -208,9 +209,11 @@ export default function mcpApp(opts: McpAppOptions = {}): Plugin[] {
         }
       })
       server.httpServer?.once('listening', () => {
-        const a = server.httpServer!.address()
-        const port = typeof a === 'object' && a ? a.port : 5173
-        setTimeout(() => server.config.logger.info(`\n  mcp-app-kit dev host: http://localhost:${port}/__mcp/host   (tools: ${describe()})\n`), 50)
+        setTimeout(() => {
+          const a = server.httpServer!.address()
+          const base = server.resolvedUrls?.local[0] ?? `http://localhost:${typeof a === 'object' && a ? a.port : 5173}/`
+          server.config.logger.info(`\n  mcp-app-kit dev host: ${base}__mcp/host   (tools: ${describe()})\n`)
+        }, 50)
       })
       server.httpServer?.once('close', stop)
     },

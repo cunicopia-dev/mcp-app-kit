@@ -24,7 +24,8 @@ if (!TEMPLATES.includes(template)) { console.error(`error: unknown template "${t
 const dest = resolve(dir)
 if (existsSync(dest) && readdirSync(dest).length) { console.error(`error: ${dest} is not empty`); process.exit(1) }
 const name = basename(dest).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') || 'mcp-app'
-cpSync(fileURLToPath(new URL(`../templates/${template}`, import.meta.url)), dest, { recursive: true })
+const src = fileURLToPath(new URL(`../templates/${template}`, import.meta.url))
+cpSync(src, dest, { recursive: true, filter: (p) => !/[\\/](node_modules|dist)([\\/]|$)/.test(p.slice(src.length)) })
 const walk = (d) => readdirSync(d).forEach((f) => {
   const p = join(d, f)
   if (statSync(p).isDirectory()) return walk(p)
