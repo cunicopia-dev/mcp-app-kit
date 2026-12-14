@@ -1,0 +1,289 @@
+{
+  "title": "mcp-app-kit",
+  "theme": "enterprise",
+  "size": "1920x1080",
+  "pages": [
+    {
+      "title": "Your MCP tool can answer with an app, not a paragraph",
+      "subtitle": "mcp-app-kit builds the interactive pages Claude and ChatGPT show inside the chat when your tool runs.",
+      "component": {
+        "type": "pillars",
+        "items": [
+          {
+            "id": "page",
+            "title": "A page in the chat",
+            "text": "A tool's result opens as a live page the user can click, not text they have to read.",
+            "points": [
+              "Calls your server's tools from the page",
+              "Tells the model what the user did"
+            ],
+            "stat": "1",
+            "stat_label": "HTML file per app, everything inlined"
+          },
+          {
+            "id": "build",
+            "title": "Built like a web app",
+            "text": "Vite and TypeScript, plain or React. One command scaffolds a working app.",
+            "points": [
+              "React hooks for results and calls",
+              "Starts in mock mode, no server needed"
+            ],
+            "stat": "2",
+            "stat_label": "templates: plain and React"
+          },
+          {
+            "id": "dev",
+            "title": "See it before you ship",
+            "text": "A local dev host runs the page the way Claude does, against your real server or fixtures.",
+            "points": [
+              "Run a tool as the model would",
+              "Strict mode runs the real build"
+            ],
+            "stat": "0",
+            "stat_label": "connectors to reconnect per change"
+          },
+          {
+            "id": "safe",
+            "title": "Safe by default",
+            "text": "The page never holds a token. Every call goes through the host as the signed-in user.",
+            "points": [
+              "Nothing reachable unless declared",
+              "Data can't become markup"
+            ],
+            "stat": "18 KB",
+            "stat_label": "bridge, no dependencies"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Each part of the job has one piece behind it",
+      "subtitle": "From a tool call to a page in the chat, and from your editor to a release.",
+      "component": {
+        "type": "capabilities",
+        "left": "What it does",
+        "right": "What makes it work",
+        "rows": [
+          {
+            "id": "show",
+            "title": "Show a result as an app",
+            "text": "One call registers the tool and the page it opens.",
+            "systems": [
+              {
+                "icon": "aws.gen.toolkit",
+                "label": "registerAppTool()"
+              },
+              {
+                "icon": "aws.gen.document",
+                "label": "ui:// page"
+              },
+              {
+                "icon": "aws.gen.server",
+                "label": "Your MCP server"
+              }
+            ]
+          },
+          {
+            "id": "call",
+            "title": "Act from the page",
+            "text": "Buttons call tools through the host, with typed errors and timeouts.",
+            "systems": [
+              {
+                "icon": "aws.gen.sdk",
+                "label": "McpApp bridge"
+              },
+              {
+                "icon": "aws.gen.chat",
+                "label": "Host: Claude, ChatGPT"
+              }
+            ]
+          },
+          {
+            "id": "sync",
+            "title": "Keep the model in step",
+            "text": "What the user clicked becomes context for the model's next turn.",
+            "systems": [
+              {
+                "icon": "aws.gen.chat",
+                "label": "tell() and message()"
+              }
+            ]
+          },
+          {
+            "id": "react",
+            "title": "Build in React",
+            "text": "Hooks for the result, calls, theme and display mode.",
+            "systems": [
+              {
+                "icon": "aws.gen.source-code",
+                "label": "mcp-app-kit/react"
+              },
+              {
+                "icon": "aws.gen.programming-language",
+                "label": "Vite plugin"
+              }
+            ]
+          },
+          {
+            "id": "test",
+            "title": "Test before shipping",
+            "text": "Run it like a host would, with or without a server, in a real browser.",
+            "systems": [
+              {
+                "icon": "aws.gen.client",
+                "label": "Dev host"
+              },
+              {
+                "icon": "aws.gen.json-script",
+                "label": "Mock fixtures"
+              },
+              {
+                "icon": "aws.gen.magnifying-glass",
+                "label": "Browser tests"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "The page talks to the host, and only the host talks to your server",
+      "subtitle": "Build once into a single file. At run time the host renders it in a sandbox and carries every call.",
+      "component": {
+        "type": "architecture",
+        "direction": "right",
+        "groups": [
+          {
+            "id": "host",
+            "kind": "external",
+            "label": "Claude or ChatGPT",
+            "children": [
+              "frame",
+              "chat"
+            ]
+          },
+          {
+            "id": "server",
+            "kind": "generic",
+            "label": "Your MCP server",
+            "children": [
+              "tool",
+              "reg"
+            ]
+          },
+          {
+            "id": "build",
+            "kind": "generic",
+            "label": "Build time",
+            "children": [
+              "src",
+              "vite",
+              "html"
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "src",
+            "icon": "aws.gen.source-code",
+            "label": "Your page",
+            "sublabel": "TypeScript or React"
+          },
+          {
+            "id": "vite",
+            "icon": "aws.gen.programming-language",
+            "label": "Vite plugin",
+            "sublabel": "inlines the bridge"
+          },
+          {
+            "id": "html",
+            "icon": "aws.gen.document",
+            "label": "index.html",
+            "sublabel": "one file"
+          },
+          {
+            "id": "reg",
+            "icon": "aws.gen.toolkit",
+            "label": "registerAppTool",
+            "sublabel": "ui:// resource"
+          },
+          {
+            "id": "tool",
+            "icon": "aws.gen.gear",
+            "label": "Tool handler"
+          },
+          {
+            "id": "chat",
+            "icon": "aws.gen.chat",
+            "label": "Chat",
+            "sublabel": "holds the session"
+          },
+          {
+            "id": "frame",
+            "icon": "aws.gen.client",
+            "label": "Sandboxed page",
+            "sublabel": "McpApp bridge"
+          },
+          {
+            "id": "user",
+            "icon": "aws.gen.user",
+            "label": "User"
+          }
+        ],
+        "edges": [
+          [
+            "user",
+            "frame"
+          ],
+          {
+            "from": "frame",
+            "to": "chat",
+            "label": "calls, context"
+          },
+          {
+            "from": "chat",
+            "to": "tool",
+            "label": "tools/call"
+          },
+          {
+            "from": "chat",
+            "to": "reg",
+            "label": "reads ui:// page",
+            "style": "dashed"
+          },
+          [
+            "src",
+            "vite"
+          ],
+          [
+            "vite",
+            "html"
+          ],
+          {
+            "from": "html",
+            "to": "reg",
+            "label": "served as"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "vite build inlines your page, its styles and the bridge into one HTML file.",
+          "at": "html"
+        },
+        {
+          "text": "Your server publishes it as a ui:// resource and points the tool at it.",
+          "at": "reg"
+        },
+        {
+          "text": "When the model calls the tool, the host reads the page and shows it in a sandboxed frame with the result.",
+          "at": "frame"
+        },
+        {
+          "text": "Clicks become tool calls through the host. The page never sees a token.",
+          "at": "frame>chat"
+        }
+      ]
+    }
+  ]
+}
