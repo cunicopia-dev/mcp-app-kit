@@ -7,6 +7,9 @@
   if (window.McpApp) return
   var PROTOCOL = '2026-01-26'
   var nextId = 1, pending = {}, handlers = {}, ctx = {}, listeners = {}
+  // What the host said in ui/initialize, and the last tool input and result it sent, so
+  // code that subscribes late (a component that mounts later) can still read them.
+  var host = { info: null, capabilities: {}, protocolVersion: null }, lastInput = null, lastPartial = null, lastResult = null, initP = null
 
   function send(m) { m.jsonrpc = '2.0'; window.parent.postMessage(m, '*') }
   function request(method, params) {
@@ -34,6 +37,8 @@
     if (st && st.variables) for (var v in st.variables) { if (st.variables[v]) root.style.setProperty(v, st.variables[v]) }
     if (st && st.css && st.css.fonts) { var f = document.createElement('style'); f.textContent = st.css.fonts; document.head.appendChild(f) }
     if (c.displayMode) root.setAttribute('data-display', c.displayMode)
+    var sa = c.safeAreaInsets
+    if (sa) ['top', 'right', 'bottom', 'left'].forEach(function (k) { root.style.setProperty('--safe-area-' + k, (sa[k] || 0) + 'px') })
     if (handlers.context) handlers.context(ctx)
     emit('context', ctx)
     if (c.displayMode && c.displayMode !== prevMode) emit('displaymode', c.displayMode)
@@ -59,8 +64,11 @@
       return
     }
     var params = m.params || {}
-    if (m.method === 'ui/notifications/tool-result') { if (handlers.result) handlers.result(params); emit('result', params) }
-    else if (m.method === 'ui/notifications/tool-input') { if (handlers.input) handlers.input(params.arguments || {}); emit('input', params.arguments || {}) }
+    if (m.method === 'ui/notifications/tool-result') { lastResult = params; if (handlers.result) handlers.result(params); emit('result', params) }
+    else if (m.method === 'ui/notifications/tool-input') { lastInput = params.arguments || {}; if (handlers.input) handlers.input(lastInput); emit('input', lastInput) }
+    // The model is still writing the arguments: a partial, best-effort copy that grows.
+    else if (m.method === 'ui/notifications/tool-input-partial') { lastPartial = params.arguments || {}; if (handlers.partial) handlers.partial(lastPartial); emit('partial', lastPartial) }
+    else if (m.method === 'ui/notifications/tool-cancelled') { if (handlers.cancelled) handlers.cancelled(params.reason); emit('cancelled', params.reason) }
     else if (m.method === 'ui/notifications/host-context-changed') applyContext(params)
   })
 
@@ -112,21 +120,27 @@
   function plainCall(name, args) { return request('tools/call', { name: name, arguments: args || {} }) }
 
   var api = {
-    version: '0.1.0',
+    version: '0.2.0',
 
-    // Handshake with the host. handlers: { result(toolResult), input(args), context(hostContext), teardown() }
+    // Handshake with the host. handlers: { result(toolResult), input(args), partial(args),
+    // cancelled(reason), context(hostContext), teardown() }. A second call updates the
+    // handlers and returns the first handshake: the host expects one ui/initialize.
     init: function (name, h) {
       handlers = h || {}
-      return request('ui/initialize', {
+      if (initP) return initP
+      initP = request('ui/initialize', {
         appInfo: { name: name, version: api.version },
         appCapabilities: { availableDisplayModes: ['inline', 'fullscreen'] },
         protocolVersion: PROTOCOL
       }).then(function (r) {
-        applyContext(r && r.hostContext)
+        r = r || {}
+        host.info = r.hostInfo || null; host.capabilities = r.hostCapabilities || {}; host.protocolVersion = r.protocolVersion || null
+        applyContext(r.hostContext)
         notify('ui/notifications/initialized')
         reportSize()
         return ctx
-      })
+      }, function (e) { initP = null; throw e })
+      return initP
     },
 
     // call(tool, args)        -> resolves with the result, isError included
@@ -162,16 +176,41 @@
     busy: function () { return inflight },
 
     // Tell the model what the user just did, so its next turn matches the screen. Silent.
-    tell: function (text) { return request('ui/update-model-context', { content: [{ type: 'text', text: text }] }).catch(function () {}) },
+    // Each call replaces what the app told it before. structured: optional data alongside.
+    tell: function (text, structured) {
+      var p = { content: [{ type: 'text', text: text }] }
+      if (structured) p.structuredContent = structured
+      return request('ui/update-model-context', p).catch(function () {})
+    },
     // Post a message into the conversation as the user.
     message: function (text) { return request('ui/message', { role: 'user', content: [{ type: 'text', text: text }] }) },
     openLink: function (url) { return request('ui/open-link', { url: url }) },
     fullscreen: function () { return request('ui/request-display-mode', { mode: 'fullscreen' }).catch(function () {}) },
     inline: function () { return request('ui/request-display-mode', { mode: 'inline' }).catch(function () {}) },
+    // Offer the user a file. contents: MCP embedded resources ({ type: 'resource', resource: { uri, mimeType, text | blob } })
+    // or resource links. download(name, text, mimeType) is the one-file shorthand.
+    downloadFile: function (contents) { return request('ui/download-file', { contents: contents }) },
+    download: function (filename, text, mimeType) {
+      return api.downloadFile([{ type: 'resource', resource: { uri: 'file:///' + encodeURIComponent(filename), mimeType: mimeType || 'text/plain', text: text } }])
+    },
+    // Ask the host to close the app. The host decides, and sends ui/resource-teardown if it does.
+    close: function () { notify('ui/notifications/request-teardown') },
+    // The server's tools and resources, read through the host (needs hostCapabilities.serverTools / serverResources).
+    listTools: function () { return request('tools/list', {}).then(function (r) { return (r && r.tools) || [] }) },
+    listResources: function () { return request('resources/list', {}).then(function (r) { return (r && r.resources) || [] }) },
+    readResource: function (uri) { return request('resources/read', { uri: uri }) },
+    // A log line for the host's logs (MCP logging levels: debug, info, notice, warning, error, ...).
+    log: function (level, data) { notify('notifications/message', { level: level || 'info', logger: 'app', data: data }) },
     context: function () { return ctx },
+    // What the host told us: { info: {name, version}, capabilities, protocolVersion }.
+    host: function () { return host },
+    // The last tool input and result the host sent, or null.
+    input: function () { return lastInput },
+    partialInput: function () { return lastPartial },
+    result: function () { return lastResult },
     raw: request,
 
-    // Events: 'context' | 'displaymode' | 'theme' | 'visibility' | 'teardown' | 'busy' | 'result' | 'input' | 'error'
+    // Events: 'context' | 'displaymode' | 'theme' | 'visibility' | 'teardown' | 'busy' | 'result' | 'input' | 'partial' | 'cancelled' | 'error'
     on: function (name, fn) {
       ;(listeners[name] = listeners[name] || []).push(fn)
       return function () { listeners[name] = (listeners[name] || []).filter(function (f) { return f !== fn }) }

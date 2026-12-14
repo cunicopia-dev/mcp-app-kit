@@ -8,34 +8,35 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { z } from 'zod'
-import { registerApp, uiMeta } from 'mcp-app-kit/server'
+import { registerAppTool, uiMeta } from 'mcp-app-kit/server'
 
 const APP = 'ui://dice/app.html'
 
 export function buildServer() {
-  const server = new McpServer({ name: 'dice', version: '0.1.0' })
-
-  // Re-read per request, so a rebuild shows up without a restart.
-  registerApp(server, {
-    uri: APP,
-    name: 'Dice',
-    description: 'Roll dice and see the result',
-    html: () => readFileSync(new URL('./dist/index.html', import.meta.url), 'utf8'),
-  })
+  const server = new McpServer({ name: 'dice', version: '0.2.0' })
 
   const roll = (sides: number, count: number) => {
     const rolls = Array.from({ length: count }, () => 1 + Math.floor(Math.random() * sides))
     return { sides, rolls, total: rolls.reduce((a, b) => a + b, 0) }
   }
 
-  // The model calls this; the host renders APP with the result.
-  server.registerTool('roll_dice', {
+  // The model calls this; the host renders the app with the result. One call registers both
+  // the tool and the ui:// page it opens.
+  registerAppTool(server, {
+    name: 'roll_dice',
     description: 'Roll some dice and show them to the user',
     inputSchema: { sides: z.number().int().min(2).max(100).default(6), count: z.number().int().min(1).max(20).default(2) },
-    _meta: uiMeta(APP),
-  }, async ({ sides, count }) => {
-    const r = roll(sides, count)
-    return { content: [{ type: 'text', text: `Rolled ${r.rolls.join(', ')} (total ${r.total})` }], structuredContent: r }
+    app: {
+      uri: APP,
+      name: 'Dice',
+      description: 'Roll dice and see the result',
+      // Re-read per request, so a rebuild shows up without a restart.
+      html: () => readFileSync(new URL('./dist/index.html', import.meta.url), 'utf8'),
+    },
+    handler: async ({ sides, count }) => {
+      const r = roll(sides, count)
+      return { content: [{ type: 'text' as const, text: `Rolled ${r.rolls.join(', ')} (total ${r.total})` }], structuredContent: r }
+    },
   })
 
   // The app calls this to re-roll. Hidden from the model: it only makes sense on screen.

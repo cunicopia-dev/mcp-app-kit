@@ -29,8 +29,39 @@ export interface HostContext {
   userAgent?: string
   locale?: string
   timeZone?: string
+  containerDimensions?: { height?: number; maxHeight?: number; width?: number; maxWidth?: number }
+  deviceCapabilities?: { touch?: boolean; hover?: boolean }
+  safeAreaInsets?: { top: number; right: number; bottom: number; left: number }
+  styles?: { variables?: Record<string, string | undefined>; css?: { fonts?: string } }
+  toolInfo?: { id?: string | number; tool: { name: string; [k: string]: unknown } }
   [k: string]: unknown
 }
+
+/** What the host can do, from its ui/initialize answer. */
+export interface HostCapabilities {
+  openLinks?: {}
+  downloadFile?: {}
+  serverTools?: { listChanged?: boolean }
+  serverResources?: { listChanged?: boolean }
+  logging?: {}
+  updateModelContext?: Record<string, {}>
+  message?: Record<string, {}>
+  sandbox?: { permissions?: Record<string, {}>; csp?: Record<string, string[]> }
+  [k: string]: unknown
+}
+
+export interface HostInfo {
+  info: { name: string; version: string } | null
+  capabilities: HostCapabilities
+  protocolVersion: string | null
+}
+
+/** An MCP embedded resource or resource link, as ui/download-file takes them. */
+export type DownloadContent =
+  | { type: 'resource'; resource: { uri: string; mimeType?: string; text?: string; blob?: string } }
+  | { type: 'resource_link'; uri: string; name: string; mimeType?: string }
+
+export type LogLevel = 'debug' | 'info' | 'notice' | 'warning' | 'error' | 'critical' | 'alert' | 'emergency'
 
 export interface Capabilities {
   webgl: boolean; webgl2: boolean; webgpu: boolean
@@ -55,6 +86,8 @@ export interface McpAppEvents {
   busy: number
   result: ToolResult
   input: Record<string, unknown>
+  partial: Record<string, unknown>
+  cancelled: string | undefined
   error: Diagnostic
 }
 
@@ -63,6 +96,10 @@ export interface McpAppApi {
   init(name: string, handlers?: {
     result?(r: ToolResult): void
     input?(args: Record<string, unknown>): void
+    /** The arguments while the model is still writing them: partial and growing. */
+    partial?(args: Record<string, unknown>): void
+    /** The tool call was cancelled before it finished. */
+    cancelled?(reason?: string): void
     context?(c: HostContext): void
     teardown?(): void
   }): Promise<HostContext>
@@ -73,14 +110,32 @@ export interface McpAppApi {
   text(r: ToolResult): string
   /** Calls in flight, for loading states. Also emitted as the 'busy' event. */
   busy(): number
-  /** Tell the model what the user just did, so its next turn matches the screen. */
-  tell(text: string): Promise<void>
+  /** Tell the model what the user just did, so its next turn matches the screen. Replaces what the app told it before. */
+  tell(text: string, structured?: Record<string, unknown>): Promise<void>
   /** Post a message into the conversation as the user. */
   message(text: string): Promise<unknown>
   openLink(url: string): Promise<unknown>
   fullscreen(): Promise<void>
   inline(): Promise<void>
+  /** Offer the user files to download (ui/download-file). */
+  downloadFile(contents: DownloadContent[]): Promise<{ isError?: boolean }>
+  /** Offer one text file. */
+  download(filename: string, text: string, mimeType?: string): Promise<{ isError?: boolean }>
+  /** Ask the host to close the app. */
+  close(): void
+  /** The server's tools, through the host. */
+  listTools(): Promise<{ name: string; description?: string; inputSchema?: object; _meta?: Record<string, unknown> }[]>
+  listResources(): Promise<{ uri: string; name: string; mimeType?: string }[]>
+  readResource(uri: string): Promise<{ contents: { uri: string; mimeType?: string; text?: string; blob?: string }[] }>
+  /** A log line for the host's logs. */
+  log(level: LogLevel, data: unknown): void
   context(): HostContext
+  /** What the host said in ui/initialize. */
+  host(): HostInfo
+  /** The last tool input, partial input and result the host sent, or null. */
+  input(): Record<string, unknown> | null
+  partialInput(): Record<string, unknown> | null
+  result(): ToolResult | null
   on<K extends keyof McpAppEvents>(event: K, fn: (arg: McpAppEvents[K]) => void): () => void
   capabilities(): Capabilities
   probe(): Promise<ProbedCapabilities>
