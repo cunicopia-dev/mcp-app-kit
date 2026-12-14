@@ -4,286 +4,714 @@
   "size": "1920x1080",
   "pages": [
     {
-      "title": "Your MCP tool can answer with an app, not a paragraph",
-      "subtitle": "mcp-app-kit builds the interactive pages Claude and ChatGPT show inside the chat when your tool runs.",
+      "title": "Your tool can answer with something people click",
+      "subtitle": "mcp-app-kit builds MCP Apps: interactive pages that Claude and ChatGPT show in the chat when a tool runs.",
       "component": {
-        "type": "pillars",
-        "items": [
+        "type": "canvas",
+        "shapes": [
           {
+            "kind": "text",
+            "at": [
+              0.5,
+              0.3,
+              9
+            ],
+            "text": "Without an app",
+            "size": "caption",
+            "color": "muted",
+            "bold": true
+          },
+          {
+            "kind": "rect",
+            "at": [
+              0.5,
+              1.3,
+              9.5,
+              1.6
+            ],
+            "fill": "soft",
+            "radius": 14,
+            "text": "Roll four dice for me",
+            "size": "body",
+            "color": "title"
+          },
+          {
+            "kind": "rect",
+            "at": [
+              0.5,
+              3.4,
+              9.5,
+              2.0
+            ],
+            "fill": "white",
+            "stroke": "rule",
+            "radius": 14,
+            "text": "Rolled 2, 4, 6, 3 (total 15)",
+            "size": "body",
+            "color": "text"
+          },
+          {
+            "kind": "text",
+            "at": [
+              0.5,
+              6.0,
+              9.5
+            ],
+            "text": "The answer is text. To roll again, the user types again.",
+            "size": "body",
+            "color": "muted"
+          },
+          {
+            "kind": "line",
+            "from": [
+              10.8,
+              4.3
+            ],
+            "to": [
+              13.0,
+              4.3
+            ],
+            "width": 3
+          },
+          {
+            "kind": "text",
+            "at": [
+              13.6,
+              0.3,
+              10
+            ],
+            "text": "With mcp-app-kit",
+            "size": "caption",
+            "color": "#0F8B8D",
+            "bold": true
+          },
+          {
+            "kind": "rect",
+            "at": [
+              13.6,
+              1.3,
+              10,
+              1.6
+            ],
+            "fill": "soft",
+            "radius": 14,
+            "text": "Roll four dice for me",
+            "size": "body",
+            "color": "title"
+          },
+          {
+            "kind": "rect",
+            "at": [
+              13.6,
+              3.4,
+              10,
+              6.4
+            ],
+            "fill": "white",
+            "stroke": "#0F8B8D",
+            "stroke_width": 3,
+            "radius": 14
+          },
+          {
+            "kind": "text",
+            "at": [
+              14.3,
+              3.7,
+              4
+            ],
+            "text": "15",
+            "size": "display",
+            "color": "title",
+            "bold": true
+          },
+          {
+            "kind": "rect",
+            "at": [
+              14.3,
+              5.9,
+              1.3,
+              1.3
+            ],
+            "fill": "soft",
+            "stroke": "rule",
+            "radius": 6,
+            "text": "2",
+            "size": "heading",
+            "color": "title"
+          },
+          {
+            "kind": "rect",
+            "at": [
+              15.9,
+              5.9,
+              1.3,
+              1.3
+            ],
+            "fill": "soft",
+            "stroke": "rule",
+            "radius": 6,
+            "text": "4",
+            "size": "heading",
+            "color": "title"
+          },
+          {
+            "kind": "rect",
+            "at": [
+              17.5,
+              5.9,
+              1.3,
+              1.3
+            ],
+            "fill": "soft",
+            "stroke": "rule",
+            "radius": 6,
+            "text": "6",
+            "size": "heading",
+            "color": "title"
+          },
+          {
+            "kind": "rect",
+            "at": [
+              19.1,
+              5.9,
+              1.3,
+              1.3
+            ],
+            "fill": "soft",
+            "stroke": "rule",
+            "radius": 6,
+            "text": "3",
+            "size": "heading",
+            "color": "title"
+          },
+          {
+            "kind": "rect",
+            "at": [
+              14.3,
+              7.8,
+              3.6,
+              1.2
+            ],
+            "fill": "#0F8B8D",
+            "radius": 8,
+            "text": "Roll again",
+            "size": "body",
+            "color": "white"
+          },
+          {
+            "kind": "rect",
+            "at": [
+              18.3,
+              7.8,
+              3.6,
+              1.2
+            ],
+            "fill": "white",
+            "stroke": "rule",
+            "radius": 8,
+            "text": "Tell Claude",
+            "size": "body",
+            "color": "title"
+          },
+          {
+            "kind": "text",
+            "at": [
+              13.6,
+              10.3,
+              10
+            ],
+            "text": "The same tool answers with a page the user can click, inside the chat.",
+            "size": "body",
+            "color": "muted"
+          }
+        ]
+      }
+    },
+    {
+      "title": "From an empty folder to a page in the chat in five steps",
+      "subtitle": "Each step works before the next one exists, so you see the page from the first minute.",
+      "component": {
+        "type": "canvas",
+        "shapes": [
+          {
+            "kind": "line",
+            "from": [
+              0.6,
+              5.5
+            ],
+            "to": [
+              23.4,
+              5.5
+            ],
+            "arrow": false,
+            "color": "rule",
+            "width": 4
+          },
+          {
+            "kind": "rect",
+            "at": [
+              0.5,
+              1.6,
+              3.9999999999999996,
+              0.9
+            ],
+            "fill": "soft",
+            "radius": 6,
+            "text": "npx mcp-app-kit init",
+            "size": "caption",
+            "color": "accent"
+          },
+          {
+            "kind": "text",
+            "at": [
+              0.2,
+              3.1,
+              4.6
+            ],
+            "text": "Scaffold",
+            "size": "heading",
+            "color": "title",
+            "bold": true,
+            "align": "center"
+          },
+          {
+            "kind": "circle",
+            "at": [
+              2.5,
+              5.5
+            ],
+            "r": 0.32,
+            "fill": "accent",
+            "stroke": "white",
+            "stroke_width": 4,
+            "text": "1",
+            "size": "caption"
+          },
+          {
+            "kind": "text",
+            "at": [
+              0.4,
+              6.6,
+              4.199999999999999
+            ],
+            "text": "A working app in mock mode, before any server exists.",
+            "size": "body",
+            "color": "muted",
+            "align": "center"
+          },
+          {
+            "kind": "rect",
+            "at": [
+              5.1,
+              1.6,
+              3.9999999999999996,
+              0.9
+            ],
+            "fill": "soft",
+            "radius": 6,
+            "text": "npm run dev",
+            "size": "caption",
+            "color": "accent"
+          },
+          {
+            "kind": "text",
+            "at": [
+              4.8,
+              3.1,
+              4.6
+            ],
+            "text": "Try it like Claude",
+            "size": "heading",
+            "color": "title",
+            "bold": true,
+            "align": "center"
+          },
+          {
+            "kind": "circle",
+            "at": [
+              7.1,
+              5.5
+            ],
+            "r": 0.32,
+            "fill": "accent",
+            "stroke": "white",
+            "stroke_width": 4,
+            "text": "2",
+            "size": "caption"
+          },
+          {
+            "kind": "text",
+            "at": [
+              5.0,
+              6.6,
+              4.199999999999999
+            ],
+            "text": "The dev host runs a tool as the model would and shows the page.",
+            "size": "body",
+            "color": "muted",
+            "align": "center"
+          },
+          {
+            "kind": "rect",
+            "at": [
+              9.7,
+              1.6,
+              3.9999999999999996,
+              0.9
+            ],
+            "fill": "soft",
+            "radius": 6,
+            "text": "strict sandbox",
+            "size": "caption",
+            "color": "accent"
+          },
+          {
+            "kind": "text",
+            "at": [
+              9.399999999999999,
+              3.1,
+              4.6
+            ],
+            "text": "Real conditions",
+            "size": "heading",
+            "color": "title",
+            "bold": true,
+            "align": "center"
+          },
+          {
+            "kind": "circle",
+            "at": [
+              11.7,
+              5.5
+            ],
+            "r": 0.32,
+            "fill": "accent",
+            "stroke": "white",
+            "stroke_width": 4,
+            "text": "3",
+            "size": "caption"
+          },
+          {
+            "kind": "text",
+            "at": [
+              9.599999999999998,
+              6.6,
+              4.199999999999999
+            ],
+            "text": "The built file in a locked-down frame, rebuilt on every save.",
+            "size": "body",
+            "color": "muted",
+            "align": "center"
+          },
+          {
+            "kind": "rect",
+            "at": [
+              14.299999999999999,
+              1.6,
+              3.9999999999999996,
+              0.9
+            ],
+            "fill": "soft",
+            "radius": 6,
+            "text": "vite build",
+            "size": "caption",
+            "color": "accent"
+          },
+          {
+            "kind": "text",
+            "at": [
+              13.999999999999998,
+              3.1,
+              4.6
+            ],
+            "text": "One file",
+            "size": "heading",
+            "color": "title",
+            "bold": true,
+            "align": "center"
+          },
+          {
+            "kind": "circle",
+            "at": [
+              16.299999999999997,
+              5.5
+            ],
+            "r": 0.32,
+            "fill": "accent",
+            "stroke": "white",
+            "stroke_width": 4,
+            "text": "4",
+            "size": "caption"
+          },
+          {
+            "kind": "text",
+            "at": [
+              14.199999999999998,
+              6.6,
+              4.199999999999999
+            ],
+            "text": "Page, styles and bridge inlined. The dice example is 23 KB.",
+            "size": "body",
+            "color": "muted",
+            "align": "center"
+          },
+          {
+            "kind": "rect",
+            "at": [
+              18.9,
+              1.6,
+              3.9999999999999996,
+              0.9
+            ],
+            "fill": "#E3F4F4",
+            "radius": 6,
+            "text": "registerAppTool",
+            "size": "caption",
+            "color": "#0F8B8D"
+          },
+          {
+            "kind": "text",
+            "at": [
+              18.599999999999998,
+              3.1,
+              4.6
+            ],
+            "text": "In the chat",
+            "size": "heading",
+            "color": "title",
+            "bold": true,
+            "align": "center"
+          },
+          {
+            "kind": "circle",
+            "at": [
+              20.9,
+              5.5
+            ],
+            "r": 0.45,
+            "fill": "#0F8B8D",
+            "stroke": "white",
+            "stroke_width": 4,
+            "text": "5",
+            "size": "caption"
+          },
+          {
+            "kind": "text",
+            "at": [
+              18.799999999999997,
+              6.6,
+              4.199999999999999
+            ],
+            "text": "Your tool answers with the page.",
+            "size": "body",
+            "color": "muted",
+            "align": "center"
+          },
+          {
+            "kind": "text",
+            "at": [
+              0.6,
+              10.2,
+              23
+            ],
+            "size": "body",
+            "color": "title",
+            "text": "No connector to reconnect between changes. Browser tests run the same loop in CI."
+          }
+        ]
+      }
+    },
+    {
+      "title": "The page never touches a token",
+      "subtitle": "It runs in a sandbox inside the chat and asks the host for everything. Only the host talks to your server.",
+      "component": {
+        "type": "canvas",
+        "shapes": [
+          {
+            "kind": "rect",
+            "at": [
+              0.4,
+              0.3,
+              15.2,
+              10.2
+            ],
+            "fill": "soft",
+            "stroke": "title",
+            "stroke_width": 2,
+            "radius": 10
+          },
+          {
+            "kind": "text",
+            "at": [
+              1.0,
+              0.7,
+              9
+            ],
+            "text": "Claude or ChatGPT",
+            "size": "heading",
+            "color": "title",
+            "bold": true
+          },
+          {
+            "kind": "icon",
+            "id": "tok",
+            "at": [
+              12.1,
+              0.8
+            ],
+            "icon": "aws.gen.ssl-padlock",
+            "size": 56,
+            "label": "Your session"
+          },
+          {
+            "kind": "rect",
+            "at": [
+              1.4,
+              3.3,
+              13.2,
+              6.5
+            ],
+            "fill": "white",
+            "stroke": "#0F8B8D",
+            "stroke_width": 3,
+            "dashed": true,
+            "radius": 10
+          },
+          {
+            "kind": "text",
+            "at": [
+              2.0,
+              3.6,
+              12
+            ],
+            "text": "Sandboxed frame: no token, no network unless declared",
+            "size": "caption",
+            "color": "#0F8B8D",
+            "bold": true
+          },
+          {
+            "kind": "rect",
             "id": "page",
-            "title": "A page in the chat",
-            "text": "A tool's result opens as a live page the user can click, not text they have to read.",
-            "points": [
-              "Calls your server's tools from the page",
-              "Tells the model what the user did"
+            "at": [
+              2.4,
+              4.9,
+              6.0,
+              4.0
             ],
-            "stat": "1",
-            "stat_label": "HTML file per app, everything inlined"
+            "fill": "#E3F4F4",
+            "radius": 8,
+            "text": "Your page",
+            "subtext": "plain TypeScript or React",
+            "size": "heading",
+            "color": "title"
           },
           {
-            "id": "build",
-            "title": "Built like a web app",
-            "text": "Vite and TypeScript, plain or React. One command scaffolds a working app.",
-            "points": [
-              "React hooks for results and calls",
-              "Starts in mock mode, no server needed"
+            "kind": "rect",
+            "id": "bridge",
+            "at": [
+              10.8,
+              4.9,
+              3.4,
+              4.0
             ],
-            "stat": "2",
-            "stat_label": "templates: plain and React"
+            "fill": "white",
+            "stroke": "#0F8B8D",
+            "stroke_width": 2,
+            "radius": 8,
+            "text": "McpApp",
+            "subtext": "the bridge, 18 KB",
+            "size": "heading",
+            "color": "#0F8B8D"
           },
           {
-            "id": "dev",
-            "title": "See it before you ship",
-            "text": "A local dev host runs the page the way Claude does, against your real server or fixtures.",
-            "points": [
-              "Run a tool as the model would",
-              "Strict mode runs the real build"
+            "kind": "line",
+            "from": "page",
+            "to": "bridge"
+          },
+          {
+            "kind": "text",
+            "at": [
+              8.5,
+              6.05,
+              2.2
             ],
-            "stat": "0",
-            "stat_label": "connectors to reconnect per change"
+            "text": "call(), tell()",
+            "size": "small",
+            "color": "muted",
+            "align": "center"
           },
           {
-            "id": "safe",
-            "title": "Safe by default",
-            "text": "The page never holds a token. Every call goes through the host as the signed-in user.",
-            "points": [
-              "Nothing reachable unless declared",
-              "Data can't become markup"
+            "kind": "line",
+            "from": [
+              12.5,
+              4.9
             ],
-            "stat": "18 KB",
-            "stat_label": "bridge, no dependencies"
-          }
-        ]
-      }
-    },
-    {
-      "title": "Each part of the job has one piece behind it",
-      "subtitle": "From a tool call to a page in the chat, and from your editor to a release.",
-      "component": {
-        "type": "capabilities",
-        "left": "What it does",
-        "right": "What makes it work",
-        "rows": [
-          {
-            "id": "show",
-            "title": "Show a result as an app",
-            "text": "One call registers the tool and the page it opens.",
-            "systems": [
-              {
-                "icon": "aws.gen.toolkit",
-                "label": "registerAppTool()"
-              },
-              {
-                "icon": "aws.gen.document",
-                "label": "ui:// page"
-              },
-              {
-                "icon": "aws.gen.server",
-                "label": "Your MCP server"
-              }
-            ]
+            "to": [
+              12.5,
+              2.75
+            ],
+            "color": "#0F8B8D"
           },
           {
-            "id": "call",
-            "title": "Act from the page",
-            "text": "Buttons call tools through the host, with typed errors and timeouts.",
-            "systems": [
-              {
-                "icon": "aws.gen.sdk",
-                "label": "McpApp bridge"
-              },
-              {
-                "icon": "aws.gen.chat",
-                "label": "Host: Claude, ChatGPT"
-              }
-            ]
+            "kind": "text",
+            "at": [
+              12.75,
+              3.45,
+              3
+            ],
+            "text": "postMessage",
+            "size": "small",
+            "color": "#0F8B8D"
           },
           {
-            "id": "sync",
-            "title": "Keep the model in step",
-            "text": "What the user clicked becomes context for the model's next turn.",
-            "systems": [
-              {
-                "icon": "aws.gen.chat",
-                "label": "tell() and message()"
-              }
-            ]
-          },
-          {
-            "id": "react",
-            "title": "Build in React",
-            "text": "Hooks for the result, calls, theme and display mode.",
-            "systems": [
-              {
-                "icon": "aws.gen.source-code",
-                "label": "mcp-app-kit/react"
-              },
-              {
-                "icon": "aws.gen.programming-language",
-                "label": "Vite plugin"
-              }
-            ]
-          },
-          {
-            "id": "test",
-            "title": "Test before shipping",
-            "text": "Run it like a host would, with or without a server, in a real browser.",
-            "systems": [
-              {
-                "icon": "aws.gen.client",
-                "label": "Dev host"
-              },
-              {
-                "icon": "aws.gen.json-script",
-                "label": "Mock fixtures"
-              },
-              {
-                "icon": "aws.gen.magnifying-glass",
-                "label": "Browser tests"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "title": "The page talks to the host, and only the host talks to your server",
-      "subtitle": "Build once into a single file. At run time the host renders it in a sandbox and carries every call.",
-      "component": {
-        "type": "architecture",
-        "direction": "right",
-        "groups": [
-          {
-            "id": "host",
-            "kind": "external",
-            "label": "Claude or ChatGPT",
-            "children": [
-              "frame",
-              "chat"
-            ]
-          },
-          {
-            "id": "server",
-            "kind": "generic",
+            "kind": "icon",
+            "id": "srv",
+            "at": [
+              19.9,
+              2.9
+            ],
+            "icon": "aws.gen.server",
+            "size": 80,
             "label": "Your MCP server",
-            "children": [
-              "tool",
-              "reg"
-            ]
+            "sublabel": "registerAppTool"
           },
           {
-            "id": "build",
-            "kind": "generic",
-            "label": "Build time",
-            "children": [
-              "src",
-              "vite",
-              "html"
-            ]
-          }
-        ],
-        "nodes": [
-          {
-            "id": "src",
-            "icon": "aws.gen.source-code",
-            "label": "Your page",
-            "sublabel": "TypeScript or React"
+            "kind": "line",
+            "from": [
+              15.6,
+              3.45
+            ],
+            "to": [
+              19.7,
+              3.45
+            ],
+            "width": 3
           },
           {
-            "id": "vite",
-            "icon": "aws.gen.programming-language",
-            "label": "Vite plugin",
-            "sublabel": "inlines the bridge"
+            "kind": "text",
+            "at": [
+              15.8,
+              2.35,
+              4
+            ],
+            "text": "tools/call, as the user",
+            "size": "caption",
+            "color": "muted",
+            "align": "center"
           },
           {
-            "id": "html",
-            "icon": "aws.gen.document",
-            "label": "index.html",
-            "sublabel": "one file"
-          },
-          {
-            "id": "reg",
-            "icon": "aws.gen.toolkit",
-            "label": "registerAppTool",
-            "sublabel": "ui:// resource"
-          },
-          {
-            "id": "tool",
-            "icon": "aws.gen.gear",
-            "label": "Tool handler"
-          },
-          {
-            "id": "chat",
-            "icon": "aws.gen.chat",
-            "label": "Chat",
-            "sublabel": "holds the session"
-          },
-          {
-            "id": "frame",
-            "icon": "aws.gen.client",
-            "label": "Sandboxed page",
-            "sublabel": "McpApp bridge"
-          },
-          {
-            "id": "user",
-            "icon": "aws.gen.user",
-            "label": "User"
-          }
-        ],
-        "edges": [
-          [
-            "user",
-            "frame"
-          ],
-          {
-            "from": "frame",
-            "to": "chat",
-            "label": "calls, context"
-          },
-          {
-            "from": "chat",
-            "to": "tool",
-            "label": "tools/call"
-          },
-          {
-            "from": "chat",
-            "to": "reg",
-            "label": "reads ui:// page",
-            "style": "dashed"
-          },
-          [
-            "src",
-            "vite"
-          ],
-          [
-            "vite",
-            "html"
-          ],
-          {
-            "from": "html",
-            "to": "reg",
-            "label": "served as"
+            "kind": "text",
+            "at": [
+              16.3,
+              6.8,
+              7.4
+            ],
+            "size": "body",
+            "color": "muted",
+            "text": "The host carries every call with the user's own session. Messages from any other window are ignored."
           }
         ]
-      },
-      "steps": [
-        {
-          "text": "vite build inlines your page, its styles and the bridge into one HTML file.",
-          "at": "html"
-        },
-        {
-          "text": "Your server publishes it as a ui:// resource and points the tool at it.",
-          "at": "reg"
-        },
-        {
-          "text": "When the model calls the tool, the host reads the page and shows it in a sandboxed frame with the result.",
-          "at": "frame"
-        },
-        {
-          "text": "Clicks become tool calls through the host. The page never sees a token.",
-          "at": "frame>chat"
-        }
-      ]
+      }
     }
   ]
 }
