@@ -7,24 +7,57 @@
   "main": "./dist/server.js",
   "types": "./dist/server.d.ts",
   "exports": {
-    ".": { "types": "./dist/server.d.ts", "default": "./dist/server.js" },
-    "./server": { "types": "./dist/server.d.ts", "default": "./dist/server.js" },
-    "./vite": { "types": "./dist/vite.d.ts", "default": "./dist/vite.js" },
-    "./types": { "types": "./types/mcp-app.d.ts" },
+    ".": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
+    },
+    "./types": {
+      "types": "./types/mcp-app.d.ts"
+    },
     "./bridge.js": "./bridge/bridge.js",
     "./base.css": "./bridge/base.css"
   },
-  "bin": { "mcp-app-kit": "./bin/mcp-app-kit.js" },
-  "files": ["dist", "bridge", "types", "bin", "templates", "NOTICE"],
-  "engines": { "node": ">=20" },
+  "bin": {
+    "mcp-app-kit": "bin/mcp-app-kit.js"
+  },
+  "files": [
+    "dist",
+    "bridge",
+    "types",
+    "bin",
+    "templates",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "tsc -p .",
     "prepare": "tsc -p .",
     "test": "tsc -p . && node --test --test-concurrency=1 test/*.test.js",
     "example": "vite build examples/dice && node examples/dice/server.ts --http"
   },
-  "keywords": ["mcp", "mcp-apps", "model-context-protocol", "claude", "chatgpt", "vite", "ui"],
-  "repository": { "type": "git", "url": "git+https://github.com/cunicopia-dev/mcp-app-kit.git" },
+  "keywords": [
+    "mcp",
+    "mcp-apps",
+    "model-context-protocol",
+    "claude",
+    "chatgpt",
+    "vite",
+    "ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cunicopia-dev/mcp-app-kit.git"
+  },
   "homepage": "https://github.com/cunicopia-dev/mcp-app-kit#readme",
   "dependencies": {
     "vite-plugin-singlefile": "^2.3.0"
@@ -34,8 +67,12 @@
     "vite": ">=5.0.0"
   },
   "peerDependenciesMeta": {
-    "@modelcontextprotocol/sdk": { "optional": true },
-    "vite": { "optional": true }
+    "@modelcontextprotocol/sdk": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.20.0",
