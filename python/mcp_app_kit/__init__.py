@@ -19,8 +19,20 @@ from .server import (
     ui_meta,
     with_bridge,
 )
+from .views import (
+    VIEW_GUIDE,
+    VIEW_META,
+    FileViewStore,
+    MemoryViewStore,
+    ViewStore,
+    check_view_name,
+    file_view_store,
+    memory_view_store,
+    register_views,
+    view_shell,
+)
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "APP_MIME",
@@ -40,4 +52,14 @@ __all__ = [
     "ui_capability",
     "ui_meta",
     "with_bridge",
+    "VIEW_GUIDE",
+    "VIEW_META",
+    "FileViewStore",
+    "MemoryViewStore",
+    "ViewStore",
+    "check_view_name",
+    "file_view_store",
+    "memory_view_store",
+    "register_views",
+    "view_shell",
 ]

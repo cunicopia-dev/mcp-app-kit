@@ -40,6 +40,12 @@ export interface McpAppOptions {
   css?: boolean
   /** Inline everything into one HTML file on build. Default true. */
   singleFile?: boolean
+  /**
+   * Where the dev host gets the page. 'vite' (default): this project's page. 'server': the ui://
+   * resource the server's tool points at, read over MCP the way a real host reads it, in a strict
+   * sandbox. Use 'server' for pages the server makes itself, such as registerViews().
+   */
+  page?: 'vite' | 'server'
 }
 
 const asset = (f: string) => readFileSync(new URL(`../bridge/${f}`, import.meta.url), 'utf8')
@@ -63,7 +69,7 @@ async function callMock(tool: MockTool, args: Record<string, unknown>) {
   }
 }
 
-type Client = { callTool(p: { name: string; arguments?: Record<string, unknown> }): Promise<unknown>; listTools(): Promise<{ tools: any[] }>; close(): Promise<void> }
+type Client = { callTool(p: { name: string; arguments?: Record<string, unknown> }): Promise<unknown>; listTools(): Promise<{ tools: any[] }>; readResource(p: { uri: string }): Promise<{ contents: { text?: string }[] }>; close(): Promise<void> }
 
 async function connect(target: ServerTarget): Promise<Client> {
   const { Client } = await import('@modelcontextprotocol/sdk/client/index.js')
@@ -80,6 +86,12 @@ async function connect(target: ServerTarget): Promise<Client> {
 
 function readBody(req: IncomingMessage): Promise<string> {
   return new Promise((res, rej) => { let b = ''; req.on('data', c => { b += c }); req.on('end', () => res(b)); req.on('error', rej) })
+}
+function plain(res: ServerResponse) {
+  res.setHeader('content-type', 'text/plain; charset=utf-8')
+  res.setHeader('x-content-type-options', 'nosniff')
+  res.setHeader('content-security-policy', 'sandbox')
+  res.setHeader('cache-control', 'no-store')
 }
 function json(res: ServerResponse, status: number, body: unknown) {
   res.statusCode = status
@@ -168,7 +180,7 @@ export default function mcpApp(opts: McpAppOptions = {}): Plugin[] {
       ]
     },
     configureServer(server) {
-      server.middlewares.use('/__mcp/host', (_req, res) => { res.setHeader('content-type', 'text/html; charset=utf-8'); res.end(HOST_PAGE) })
+      server.middlewares.use('/__mcp/host', (_req, res) => { res.setHeader('content-type', 'text/html; charset=utf-8'); res.end(opts.page === 'server' ? HOST_PAGE.replace("pageMode='vite'", "pageMode='server'") : HOST_PAGE) })
       // Strict mode runs the built page in an opaque-origin frame, as real hosts do. The dev
       // server can't serve modules to an opaque origin without opening CORS to every sandboxed
       // frame on the web, so strict mode uses a build, which the watcher keeps current.
@@ -192,13 +204,27 @@ export default function mcpApp(opts: McpAppOptions = {}): Plugin[] {
       })
       server.middlewares.use('/__mcp/info', async (_req, res) => {
         const mockTools = mockNames.map((name) => ({ name, ui: null, mock: true }))
-        if (!opts.server) return json(res, 200, { server: describe(), tools: mockTools })
+        const page = opts.page ?? 'vite'
+        if (!opts.server) return json(res, 200, { server: describe(), page, tools: mockTools })
         try {
           const tools = (await (await getClient()).listTools()).tools
             .filter((t: any) => !Object.hasOwn(mocks, t.name))
             .map((t: any) => ({ name: t.name, ui: t._meta?.ui ?? null, inputSchema: t.inputSchema ?? null }))
-          json(res, 200, { server: describe(), tools: [...mockTools, ...tools] })
-        } catch (e: any) { json(res, 200, { server: describe(), tools: mockTools, error: e.message }) }
+          json(res, 200, { server: describe(), page, tools: [...mockTools, ...tools] })
+        } catch (e: any) { json(res, 200, { server: describe(), page, tools: mockTools, error: e.message }) }
+      })
+      // The page a tool points at, read from the server as a host reads it (page: 'server').
+      server.middlewares.use('/__mcp/resource', async (req, res) => {
+        const uri = new URL(req.url ?? '', 'http://x').searchParams.get('uri') ?? ''
+        try {
+          const read = await (await getClient()).readResource({ uri })
+          const text = read.contents?.[0]?.text
+          if (typeof text !== 'string') throw new Error(`${uri} has no text contents`)
+          // Text, never a document: the dev host puts it in a sandboxed srcdoc frame. Served as
+          // HTML, opening this URL would run the server's page on the dev origin, next to /__mcp/call.
+          plain(res)
+          res.end(text)
+        } catch (e: any) { plain(res); res.statusCode = 502; res.end(`could not read ${uri}: ${e.message}`) }
       })
       server.middlewares.use('/__mcp/call', async (req, res) => {
         try {

@@ -1,0 +1,54 @@
+<style>
+  .head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+  .label { font-size: 13px; color: var(--c-mute); text-transform: uppercase; letter-spacing: .04em; }
+  .total { font-size: 34px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tray { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .die { width: 56px; height: 56px; padding: 8px; border-radius: 12px; border: 1px solid var(--c-line);
+    background: var(--c-bg2); color: var(--c-fg); display: grid; place-items: center; cursor: pointer; }
+  .die.d6 { grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
+  .die.held { border: 2px solid var(--c-accent); background: var(--c-bg3); }
+  .pip, .cell { width: 9px; height: 9px; border-radius: 50%; }
+  .pip { background: currentColor; }
+  .num { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  main { padding: 14px; }
+</style>
+<main id="dice"></main>
+<script>
+  // Data from show_view: { sides, count }. Rolls happen here, with the browser's crypto RNG.
+  var el = McpApp.el, box = document.getElementById('dice')
+  var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }
+  var sides = 6, dice = [], held = {}
+  function die() { var a = new Uint32Array(1); crypto.getRandomValues(a); return 1 + (a[0] % sides) }
+  function total() { return dice.reduce(function (a, b) { return a + b }, 0) }
+  function face(v) {
+    if (sides !== 6) return [el('span', { class: 'num', text: String(v) })]
+    return Array.from({ length: 9 }, function (_, i) { return el('span', { class: PIPS[v].indexOf(i) >= 0 ? 'pip' : 'cell' }) })
+  }
+  function render() {
+    var free = dice.length - Object.keys(held).length
+    box.replaceChildren(
+      el('div', { class: 'head' }, [el('span', { class: 'label', text: dice.length + 'd' + sides }), el('span', { class: 'total', text: String(total()) })]),
+      el('div', { class: 'tray' }, dice.map(function (v, i) {
+        return el('button', { class: 'die' + (sides === 6 ? ' d6' : '') + (held[i] ? ' held' : ''), 'aria-label': 'Die ' + (i + 1) + ': ' + v,
+          'aria-pressed': String(!!held[i]), onclick: function () { held[i] ? delete held[i] : (held[i] = true); render() } }, face(v))
+      })),
+      el('div', { class: 'row' }, [
+        el('button', { class: 'primary', disabled: free === 0, text: free === dice.length ? 'Reroll all' : 'Reroll ' + free, onclick: reroll }),
+        el('span', { class: 'mute', text: free === dice.length ? 'Click a die to hold it.' : 'Held dice stay put.' }),
+      ])
+    )
+  }
+  function reroll() {
+    dice = dice.map(function (v, i) { return held[i] ? v : die() })
+    render()
+    McpApp.tell('The user rerolled. Dice: ' + dice.join(', ') + ' (total ' + total() + ').', { sides: sides, dice: dice, total: total() })
+  }
+  McpView.onData(function (d) {
+    d = d || {}
+    sides = Math.max(2, Math.min(100, d.sides | 0 || 6))
+    var n = Math.max(1, Math.min(12, d.count | 0 || 2))
+    held = {}; dice = Array.from({ length: n }, die)
+    render()
+  })
+</script>

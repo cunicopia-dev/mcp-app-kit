@@ -21,15 +21,16 @@ button{cursor:pointer}button.on{background:var(--acc);border-color:var(--acc);co
 <div id="stage"><iframe id="f" title="app"></iframe></div>
 <div id="panel">
 <div class="row"><span class="m">Run a tool as the model would, and send its input and result to the app:</span>
-<select id="tool" aria-label="Tool"></select><input id="targs" placeholder='{"sides":6}' size="28" aria-label="Arguments"><button id="trun">Run</button>
+<select id="tool" aria-label="Tool"></select><input id="targs" placeholder='{}' size="28" aria-label="Arguments"><button id="trun">Run</button>
 <select id="preset" aria-label="Preset"><option value="">presets</option></select><button id="psave" title="Save these arguments as a preset for this tool">Save</button><button id="pdel" title="Delete the selected preset">Delete</button></div>
 <div class="tabs"><button data-t="calls" class="on">Tool calls</button><button data-t="diag">Diagnostics</button><button data-t="model">To the model</button></div>
 <div id="calls" class="log"></div><div id="diag" class="log" hidden></div><div id="model" class="log" hidden></div></div>
 <script>
-var f=document.getElementById('f'),mode='inline',tools=[],lastRun=null,loadedBuild=0
+var f=document.getElementById('f'),mode='inline',tools=[],lastRun=null,loadedBuild=0,pageMode='vite',pageUri=null
 var qs=new URLSearchParams(location.search),strict=qs.get('strict')==='1'
 var $=function(id){return document.getElementById(id)}
 $('strict').checked=strict
+if(pageMode==='server')$('strict').parentNode.hidden=true
 $('strict').onchange=function(){qs.set('strict',this.checked?'1':'0');location.search=qs.toString()}
 function log(id,t,cls){var e=$(id);var d=document.createElement('div');if(cls)d.className=cls;d.textContent=new Date().toLocaleTimeString()+'  '+t;e.appendChild(d);e.scrollTop=e.scrollHeight}
 document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-t]').forEach(function(x){x.classList.toggle('on',x===b)});['calls','diag','model'].forEach(function(k){$(k).hidden=k!==b.dataset.t})}})
@@ -43,6 +44,15 @@ $('reload').onclick=load
 // Off = the live dev page, same origin, so HMR and devtools work normally.
 function load(){
   f.style.height='160px'
+  // page: 'server': the ui:// page the tool points at, read from the server, always sandboxed like a host.
+  if(pageMode==='server'){
+    if(!pageUri){log('diag','no tool on the server points at a ui:// page','bad');return}
+    fetch('/__mcp/resource?uri='+encodeURIComponent(pageUri)).then(function(r){return r.text().then(function(t){return{r:r,t:t}})}).then(function(x){
+      if(!x.r.ok){log('diag',x.t,'bad');return}
+      f.setAttribute('sandbox','allow-scripts');f.removeAttribute('src');f.srcdoc=x.t;log('diag','page from the server: '+pageUri,'m')
+    })
+    return
+  }
   if(!strict){f.removeAttribute('srcdoc');f.setAttribute('sandbox','allow-scripts allow-same-origin');f.src='/?_='+Date.now();return}
   fetch('/__mcp/built').then(function(r){return r.text().then(function(t){return{r:r,t:t}})}).then(function(x){
     if(!x.r.ok){log('diag','strict sandbox: '+x.t,'bad');return}
@@ -94,14 +104,26 @@ fetch('/__mcp/info').then(function(r){return r.json()}).then(function(i){
   var sel=$('tool');tools.forEach(function(t){var o=document.createElement('option');o.value=t.name;o.textContent=t.name+(t.mock?'  [mock]':'')+(t.ui&&t.ui.resourceUri?'  [ui]':'');sel.appendChild(o)})
   var want=store('last')[':tool'];if(want&&tools.some(function(t){return t.name===want}))sel.value=want
   if(tools.length)pickTool()
+  if(pageMode==='server'){
+    var ui=tools.filter(function(t){return t.ui&&t.ui.resourceUri})[0];pageUri=ui?ui.ui.resourceUri:null
+    load()
+  }
 })
+function toolUri(name){var t=tools.filter(function(x){return x.name===name})[0];return t&&t.ui&&t.ui.resourceUri||null}
 $('trun').onclick=function(){
   var name=$('tool').value,args={}
   try{args=JSON.parse($('targs').value||'{}')}catch(e){log('calls','arguments are not valid JSON','bad');return}
   var all=store('last');all[name]=$('targs').value;store('last',all)
   post({method:'ui/notifications/tool-input',params:{arguments:args}})
-  callTool(name,args).then(function(r){lastRun={args:args,result:r};post({method:'ui/notifications/tool-result',params:r})},function(){})
+  var uri=pageMode==='server'?toolUri(name):null
+  callTool(name,args).then(function(r){
+    lastRun={args:args,result:r}
+    // A tool with another page: load that page; it gets this run once it says it's initialized.
+    if(uri&&uri!==pageUri){pageUri=uri;load();return}
+    post({method:'ui/notifications/tool-result',params:r})
+  },function(){})
 }
+$('targs').onkeydown=function(e){if(e.key==='Enter')$('trun').click()}
 function download(contents){
   (contents||[]).forEach(function(c){
     var r=c.resource||c,name=decodeURIComponent(String(r.uri||c.name||'download').split('/').pop())||'download'
@@ -135,5 +157,5 @@ window.addEventListener('message',function(ev){
   if(m.method!=='tools/call')return bad('method not found: '+m.method,-32601)
   callTool(p.name,p.arguments||{}).then(ok,function(e){bad(e.message)})
 })
-load()
+if(pageMode==='vite')load()
 </script>`

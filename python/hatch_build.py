@@ -10,7 +10,7 @@ from pathlib import Path
 
 from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 
-ASSETS = ("bridge.js", "base.css")
+ASSETS = ("bridge.js", "base.css", "view-shell.js")
 LEGAL = ("LICENSE", "NOTICE")
 
 

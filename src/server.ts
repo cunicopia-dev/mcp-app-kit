@@ -188,3 +188,6 @@ export function withBridge(html: string, opts: { css?: boolean } = {}): string {
   if (m) return html.slice(0, m.index + m[0].length) + head + html.slice(m.index + m[0].length)
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}</head><body>${html}</body></html>`
 }
+
+export { registerViews, fileViewStore, memoryViewStore, checkViewName, viewShell, VIEW_META } from './views.js'
+export type { ViewRecord, ViewSummary, ViewStore, ViewsOptions, ZodLike } from './views.js'
