@@ -1,6 +1,6 @@
 {
   "name": "mcp-app-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Build MCP Apps (interactive UIs inside Claude and ChatGPT) with Vite: a small bridge, a local dev host with mock tools, single-file builds, React hooks and server helpers.",
   "license": "Apache-2.0",
   "type": "module",

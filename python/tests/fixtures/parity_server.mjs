@@ -2,7 +2,8 @@
 // the same app with the Python helpers; the test compares what the two servers say.
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
-import { registerApp, registerAppTool, uiMeta, withBridge } from '../../../dist/server.js'
+import { z } from 'zod'
+import { memoryViewStore, registerApp, registerAppTool, registerViews, uiMeta, withBridge } from '../../../dist/server.js'
 
 const server = new McpServer({ name: 'parity', version: '0' })
 
@@ -28,5 +29,8 @@ registerAppTool(server, { name: 'show', description: 'Show it', app: shared, han
 registerAppTool(server, { name: 'refresh', description: 'Refresh it', visibility: ['app'], _meta: { 'x/extra': 1 }, app: shared, handler: async () => ({ content: [] }) })
 registerAppTool(server, { name: 'model_only', title: 'Model only', visibility: ['model'], app: { uri: 'ui://parity/own.html', html: '<p>own</p>' }, handler: async () => ({ content: [] }) })
 server.registerTool('helper', { description: 'A helper for the app', _meta: uiMeta(undefined, { visibility: ['app'] }) }, async () => ({ content: [] }))
+
+// Views: the shell page and CRUD tools, with a prefix and their own URI.
+registerViews(server, { store: memoryViewStore(), z, prefix: 'v_', uri: 'ui://parity/views.html', csp: { connectDomains: ['https://api.example.com'] } })
 
 await server.connect(new StdioServerTransport())

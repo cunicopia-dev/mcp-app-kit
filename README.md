@@ -10,6 +10,11 @@ inside the chat when your MCP server's tool runs.
   connector after every change. Before the server exists, mock tools answer.
 - **Single-file builds.** `vite build` makes one HTML file with everything
   inlined, ready to serve as a `ui://` resource.
+- **Views: any number of pages behind one server.** `registerViews()` registers
+  one page and a fixed set of CRUD tools (`list_views`, `get_view`,
+  `create_view`, `update_view`, `delete_view`, `show_view`). A view is data in
+  a store, not a tool, so adding one is a `create_view` call or a new file: no
+  new tool, client config entry or restart.
 - **Server helpers** for `@modelcontextprotocol/sdk`: register a tool and the
   page it opens in one call, and declare what the page may reach.
 - **Python server helpers** (`pip install mcp-app-kit`) for FastMCP servers
@@ -42,6 +47,64 @@ export default defineConfig({
   // or: mcpApp({ server: { command: 'node', args: ['server.js'] } })
 })
 ```
+
+## Views: many pages, one server
+
+Use this when a server shows more than one page, or when the model should make
+pages itself. Register once; manage pages as data.
+
+```ts
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { z } from 'zod'
+import { fileViewStore, registerViews } from 'mcp-app-kit/server'
+
+const server = new McpServer({ name: 'views', version: '1.0.0' })
+registerViews(server, { store: fileViewStore('./views'), z })
+```
+
+| tool | does |
+|---|---|
+| `list_views` | Lists views: name, title, description. Read-only. |
+| `get_view` | One view's HTML and metadata. Read-only. |
+| `create_view` | Adds a view. Fails if the name is taken. |
+| `update_view` | Changes the fields you pass; the rest stay. |
+| `delete_view` | Removes a view. Marked destructive. |
+| `show_view` | Opens a view with data. The only tool tied to the page. |
+
+`show_view` opens one shell page (`ui://views/shell.html`). The shell loads the
+named view (it comes with the result, so there is no second round trip),
+mounts its HTML, runs its scripts and hands it the data:
+
+```html
+<main><h2 id="t"></h2><ul id="items"></ul></main>
+<script>
+  const t = document.getElementById('t'), items = document.getElementById('items')
+  McpView.onData((d) => {                 // the data passed to show_view, now and on every later show
+    t.textContent = d.title
+    items.replaceChildren(...d.items.map((i) => McpApp.el('li', { text: i })))
+  })
+</script>
+```
+
+- **A view** is an HTML document or fragment. `window.McpApp` is there as on
+  any page (call tools, `tell` the model), plus `window.McpView`:
+  `onData(fn)`, `show(name, data)` to switch views, and `name`, `title`, `data`.
+  Each script runs in its own block, so views can reuse names like `const el`.
+- **Stores.** `fileViewStore(dir)` keeps `<name>.html` and `<name>.json` per
+  view; a `.html` file dropped in by hand is a view too. `memoryViewStore(seed)`
+  keeps them in memory. Any object with `list`, `get`, `put` and `delete` works
+  (a database, an API).
+- **Options.** `readOnly` registers only `list_views`, `get_view` and
+  `show_view`. `prefix: 'notes_'` gives `notes_list_views` and so on, so two view
+  sets can share a server. `csp` and `permissions` apply to every view.
+- **Names** are lowercase letters, digits and dashes, which also keeps a file
+  store inside its folder.
+
+Try it with no project: `npx mcp-app-kit host -- node server.js` opens the dev
+host on any MCP server and shows the pages its tools point at.
+`examples/views` has a dice and a greeter view as files.
+
+`registerAppTool` below is still there for a page with its own typed tool.
 
 ## The page
 
@@ -196,6 +259,11 @@ server in Python. `npx vite --config examples/dice-python/vite.config.ts` runs
 the dice page in the dev host with it.
 
 ## The dev host
+
+`npx mcp-app-kit host -- <command>` (or `--url http://.../mcp`) opens it on
+any MCP server, with no Vite project: it reads the `ui://` page the server's
+tool points at, the way a host does, and runs it sandboxed. In a Vite project,
+`mcpApp({ page: 'server' })` does the same.
 
 - **Run a tool as the model would.** Pick a tool, give it arguments, and the
   dev host sends the input and the result to your page. It remembers the last

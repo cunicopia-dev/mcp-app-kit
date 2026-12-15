@@ -19,6 +19,31 @@ It works with the official `mcp` package: `FastMCP` in mcp 1.26 or later, and
 uv add mcp mcp-app-kit        # or: pip install mcp mcp-app-kit
 ```
 
+## Views: many pages, one server
+
+Register once; manage pages as data. A view is HTML in a store, not a tool, so
+adding one is a `create_view` call or a new file: no new tool, client config
+entry or restart.
+
+```python
+from mcp.server.fastmcp import FastMCP  # mcp 2.x: from mcp.server.mcpserver import MCPServer
+from mcp_app_kit import file_view_store, register_views
+
+server = FastMCP("views")
+register_views(server, store=file_view_store("./views"))
+server.run()
+```
+
+That registers one page (`ui://views/shell.html`) and `list_views`,
+`get_view`, `create_view`, `update_view`, `delete_view` and `show_view`. Only
+`show_view` opens the page: it loads the named view and hands it the data
+through `McpView.onData(fn)`. `memory_view_store(seed)` keeps views in memory,
+and any object with `list`, `get`, `put` and `delete` (sync or async) is a
+store. `prefix="notes_"`, `read_only=True`, `csp` and `permissions` work as in
+the npm package, whose README describes views in full.
+
+Try it in the dev host with no project: `npx mcp-app-kit host -- python server.py`.
+
 ## Use
 
 ```python

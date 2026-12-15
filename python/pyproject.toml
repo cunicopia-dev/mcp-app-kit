@@ -1,6 +1,6 @@
 [project]
 name = "mcp-app-kit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Serve MCP Apps (interactive UIs inside Claude and ChatGPT) from a Python MCP server: ui:// resources, tool metadata and the page bridge."
 readme = "README.md"
 license = "Apache-2.0"

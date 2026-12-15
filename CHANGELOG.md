@@ -1,5 +1,50 @@
 # Changelog
 
+## Python 0.2.0
+
+- Views, as in npm 0.3.0: `register_views(server, store=...)` with
+  `file_view_store(dir)` and `memory_view_store(seed)`, `check_view_name`,
+  `view_shell`, `VIEW_META` and `VIEW_GUIDE`. Options: `prefix`, `read_only`,
+  `uri`, `name`, `csp`, `permissions`, `prefers_border`, `domain`. Stores may be
+  sync or async.
+- The wheel carries `bridge/view-shell.js` next to the bridge.
+- The parity test now covers views: the Node and Python servers list the same
+  view tools, with the same titles, descriptions, annotations and `_meta`, and
+  serve the same shell page, byte for byte, on mcp 1.x and 2.x.
+
+## 0.3.0
+
+### Views: many pages, one server
+
+One server used to mean one tool per page, and every new page meant a new
+tool, a client config change and a client restart. Views make pages data.
+
+- `registerViews(server, { store, z })` registers one shell page
+  (`ui://views/shell.html`) and CRUD tools over a view store: `list_views`,
+  `get_view`, `create_view`, `update_view`, `delete_view` and `show_view`. Only
+  `show_view` points at the page. Options: `readOnly`, `prefix`, `uri`, `csp`,
+  `permissions`, `prefersBorder`, `domain`.
+- The shell mounts the view's HTML, runs its scripts (each classic script in
+  its own block, so views can reuse top-level names) and exposes
+  `window.McpView` (`onData`, `show`, `name`, `title`, `data`). `show_view`
+  sends the view in the result's `_meta["mcp-app-kit/view"]`; without it the
+  shell reads it with `get_view`. The model's text never carries the HTML.
+- Stores: `fileViewStore(dir)` (`<name>.html` plus `<name>.json`, atomic
+  writes, hand-made `.html` files count) and `memoryViewStore(seed)`. Any
+  object with `list`, `get`, `put` and `delete` is a store.
+- `checkViewName()`: lowercase letters, digits and dashes, 1-64 characters.
+- `examples/views`: a dice and a greeter view as files.
+- The shell script is `bridge/view-shell.js`, shipped by the npm and Python
+  packages alike, so both serve the same page.
+
+### Dev host
+
+- `npx mcp-app-kit host -- <command>` / `--url <url>`: the dev host on any MCP
+  server with no Vite project, the page read from the server.
+- `mcpApp({ page: 'server' })`: the same inside a Vite project.
+- Enter in the arguments box runs the tool. The empty box's placeholder is `{}`
+  instead of the dice example's `{"sides":6}`.
+
 ## Python 0.1.0
 
 The first release of the Python package (`pip install mcp-app-kit`, in

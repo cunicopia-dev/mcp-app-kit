@@ -44,7 +44,7 @@ const kitFields = ({ name, title, description, annotations, _meta }) => JSON.par
 const [fromNode, fromPython] = await Promise.all([snapshot(node), snapshot(python)])
 
 test('the servers list the same app resources', () => {
-  assert.equal(fromNode.resources.length, 4)
+  assert.equal(fromNode.resources.length, 5)
   assert.deepEqual(fromPython.resources, fromNode.resources)
 })
 
@@ -54,6 +54,6 @@ test('reading each app resource gives the same contents and _meta', () => {
 })
 
 test('the servers list the same tools with the same _meta', () => {
-  assert.deepEqual(fromPython.tools.map((t) => t.name), ['helper', 'model_only', 'refresh', 'show'])
+  assert.deepEqual(fromPython.tools.map((t) => t.name), ['helper', 'model_only', 'refresh', 'show', 'v_create_view', 'v_delete_view', 'v_get_view', 'v_list_views', 'v_show_view', 'v_update_view'])
   assert.deepEqual(fromPython.tools.map(kitFields), fromNode.tools.map(kitFields))
 })

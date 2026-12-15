@@ -1,0 +1,15 @@
+<main style="padding:14px">
+  <p id="hello" style="font-size:22px;margin:0 0 10px"></p>
+  <div style="display:flex;gap:8px">
+    <input id="who" placeholder="Your name" aria-label="Name">
+    <button class="primary" id="go">Greet</button>
+  </div>
+</main>
+<script>
+  // Data from show_view: { name }.
+  var hello = document.getElementById('hello'), who = document.getElementById('who')
+  function greet(name) { hello.textContent = 'Hello, ' + (name || 'world') + '!' }
+  McpView.onData(function (d) { greet(d && d.name) })
+  document.getElementById('go').onclick = function () { greet(who.value); McpApp.tell('The user greeted ' + (who.value || 'world') + '.') }
+  who.onkeydown = function (e) { if (e.key === 'Enter') document.getElementById('go').click() }
+</script>

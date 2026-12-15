@@ -5,7 +5,7 @@ try:  # mcp 2.x
 except ImportError:  # mcp 1.x
     from mcp.server.fastmcp import FastMCP as Server
 
-from mcp_app_kit import register_app, register_app_tool, ui_meta, with_bridge
+from mcp_app_kit import memory_view_store, register_app, register_app_tool, register_views, ui_meta, with_bridge
 
 server = Server("parity")
 
@@ -58,6 +58,10 @@ def model_only() -> None:
 @server.tool(description="A helper for the app", meta=ui_meta(visibility=["app"]))
 def helper() -> None:
     return None
+
+
+# Views: the shell page and CRUD tools, with a prefix and their own URI.
+register_views(server, store=memory_view_store(), prefix="v_", uri="ui://parity/views.html", csp={"connect_domains": ["https://api.example.com"]})
 
 
 if __name__ == "__main__":
