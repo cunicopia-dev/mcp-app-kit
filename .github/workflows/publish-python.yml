@@ -1,0 +1,39 @@
+name: publish-python
+# Publishes the Python package (python/) to PyPI on a tag like py-v0.1.0.
+# The npm package has its own workflow (publish.yml, tags like v0.2.0).
+on:
+  push:
+    tags: ["py-v*.*.*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: The tag matches the package version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' python/pyproject.toml)
+          test "py-v$version" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME, package $version"; exit 1; }
+      - run: uv build python --out-dir dist
+      - name: Test the built wheel
+        run: |
+          uv venv /tmp/venv
+          uv pip install --python /tmp/venv dist/*.whl mcp pytest pytest-asyncio
+          /tmp/venv/bin/python -m pytest python/tests
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist/ }
+
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist/ }
+      # Trusted publishing (OIDC): no token. Add this repository, workflow publish-python.yml
+      # and environment pypi as a trusted publisher on pypi.org first.
+      - uses: pypa/gh-action-pypi-publish@release/v1

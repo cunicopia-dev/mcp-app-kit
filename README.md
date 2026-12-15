@@ -12,6 +12,9 @@ inside the chat when your MCP server's tool runs.
   inlined, ready to serve as a `ui://` resource.
 - **Server helpers** for `@modelcontextprotocol/sdk`: register a tool and the
   page it opens in one call, and declare what the page may reach.
+- **Python server helpers** (`pip install mcp-app-kit`) for FastMCP servers
+  built on the official `mcp` package. They write the same JSON as the
+  TypeScript helpers, and a test checks that.
 - **React hooks** in `mcp-app-kit/react`, and a React template.
 
 The official [MCP Apps SDK](https://github.com/modelcontextprotocol/ext-apps)
@@ -137,6 +140,61 @@ apps, so a tool can fall back to plain text.
 
 Not using Vite? `withBridge(html)` puts the bridge into any page.
 
+## Python servers
+
+The page is still built with Vite and the bridge. Only the server is Python. The
+`mcp-app-kit` package on PyPI has the same helpers as `mcp-app-kit/server`, for
+FastMCP (mcp 1.26 or later) and `MCPServer` (mcp 2.x, FastMCP's new name). It
+has no dependencies of its own.
+
+```bash
+uv add mcp mcp-app-kit        # or: pip install mcp mcp-app-kit
+```
+
+```python
+from pathlib import Path
+from mcp.server.fastmcp import FastMCP  # mcp 2.x: from mcp.server.mcpserver import MCPServer
+from mcp_app_kit import register_app_tool, ui_meta
+
+server = FastMCP("dice")
+
+# The tool and the ui:// page it opens, in one call. The input schema comes from the signature.
+@register_app_tool(
+    server, "roll_dice", "Roll some dice and show them to the user",
+    app={
+        "uri": "ui://dice/app.html",
+        "html": lambda: Path("dist/index.html").read_text(),  # re-read per request
+        "csp": {"connect_domains": []},                       # nothing reachable unless listed
+    },
+)
+def roll_dice(sides: int = 6, count: int = 2) -> dict: ...
+
+# A helper only the app calls.
+@server.tool(meta=ui_meta(visibility=["app"]))
+def reroll(sides: int, count: int) -> dict: ...
+
+server.run()
+```
+
+The names follow Python: `register_app`, `register_app_tool`, `ui_meta`,
+`resource_meta`, `app_listing`, `app_contents`, `ui_capability`,
+`with_bridge`. Option keys are snake_case (`connect_domains`,
+`clipboard_write`, `prefers_border`). `register_app_tool` also takes
+`handler=` in place of the decorator. The wheel carries the same `bridge.js`
+and `base.css` as the npm package, for `with_bridge`.
+
+Point the dev host at the Python server by starting it over stdio:
+
+```ts
+plugins: mcpApp({ server: { command: 'uv', args: ['run', 'server.py'] } }),
+// or: { command: '.venv/bin/python', args: ['server.py'] }
+// or over HTTP: server.run("streamable-http"), then { url: 'http://127.0.0.1:8000/mcp' }
+```
+
+[examples/dice-python](examples/dice-python/server.py) is the dice example's
+server in Python. `npx vite --config examples/dice-python/vite.config.ts` runs
+the dice page in the dev host with it.
+
 ## The dev host
 
 - **Run a tool as the model would.** Pick a tool, give it arguments, and the
@@ -194,14 +252,18 @@ a server tool of the same name, so delete each mock as the real tool lands.
 npm install
 npm run example        # builds examples/dice and serves MCP at http://127.0.0.1:3001/mcp (PORT=... to change)
 npx vite examples/dice # the dev host for it
+npx vite --config examples/dice-python/vite.config.ts   # the same page, with the Python server (needs uv)
 ```
 
 ## Tests
 
 ```bash
 npm test               # unit tests (node:test)
-npm run test:browser   # Playwright, Chromium: the dice example and the React template, dev and strict
+npm run test:browser   # Playwright, Chromium: the dice example (Node and Python servers) and the React template, dev and strict
 npm run test:templates # pack, install the tarball, scaffold each template, typecheck and build
+
+cd python && uv run pytest              # Python unit tests and the Python dice server
+npm run build && node --test python/tests/parity.test.mjs   # Node and Python servers give the same JSON
 ```
 
 ## License

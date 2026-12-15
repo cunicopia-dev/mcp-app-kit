@@ -14,13 +14,17 @@ jobs:
       - run: npx tsc -p examples/dice
 
   browser:
-    # The dice example and the React template in Chromium, in dev mode and strict sandbox.
+    # The dice example (with its Node and its Python server) and the React template in Chromium,
+    # in dev mode and strict sandbox.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - uses: astral-sh/setup-uv@v6
+      # Install the Python example's dependencies now, so the dev host's first call does not wait on them.
+      - run: uv sync --script examples/dice-python/server.py
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - uses: actions/upload-artifact@v4
@@ -36,3 +40,32 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run test:templates
+
+  python:
+    # The Python package as a user installs it (uv pip install ./python, not editable), on the
+    # oldest and newest supported Python with mcp 1.x (FastMCP) and 2.x (MCPServer): unit tests,
+    # the dice example, and parity with the TypeScript helpers through real MCP clients over stdio.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { python: "3.10", mcp: "mcp>=1.26,<2" }
+          - { python: "3.13", mcp: "mcp>=1.26,<2" }
+          - { python: "3.10", mcp: "mcp>=2" }
+          - { python: "3.13", mcp: "mcp>=2" }
+    name: python (${{ matrix.python }}, ${{ matrix.mcp }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx vite build examples/dice
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv --python ${{ matrix.python }} /tmp/venv
+      - run: uv pip install --python /tmp/venv ./python "${{ matrix.mcp }}" pytest pytest-asyncio
+      - run: /tmp/venv/bin/python -m pytest python/tests
+      - run: node --test python/tests/parity.test.mjs
+        env: { MCP_APP_KIT_PYTHON: /tmp/venv/bin/python }
+      - run: uv build python --out-dir /tmp/dist
