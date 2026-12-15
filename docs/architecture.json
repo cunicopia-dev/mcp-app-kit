@@ -1,717 +1,1243 @@
 {
-  "title": "mcp-app-kit",
-  "theme": "enterprise",
-  "size": "1920x1080",
-  "pages": [
-    {
-      "title": "Your tool can answer with something people click",
-      "subtitle": "mcp-app-kit builds MCP Apps: interactive pages that Claude and ChatGPT show in the chat when a tool runs.",
-      "component": {
-        "type": "canvas",
-        "shapes": [
-          {
-            "kind": "text",
-            "at": [
-              0.5,
-              0.3,
-              9
-            ],
-            "text": "Without an app",
-            "size": "caption",
-            "color": "muted",
-            "bold": true
-          },
-          {
-            "kind": "rect",
-            "at": [
-              0.5,
-              1.3,
-              9.5,
-              1.6
-            ],
-            "fill": "soft",
-            "radius": 14,
-            "text": "Roll four dice for me",
-            "size": "body",
-            "color": "title"
-          },
-          {
-            "kind": "rect",
-            "at": [
-              0.5,
-              3.4,
-              9.5,
-              2.0
-            ],
-            "fill": "white",
-            "stroke": "rule",
-            "radius": 14,
-            "text": "Rolled 2, 4, 6, 3 (total 15)",
-            "size": "body",
-            "color": "text"
-          },
-          {
-            "kind": "text",
-            "at": [
-              0.5,
-              6.0,
-              9.5
-            ],
-            "text": "The answer is text. To roll again, the user types again.",
-            "size": "body",
-            "color": "muted"
-          },
-          {
-            "kind": "line",
-            "from": [
-              10.8,
-              4.3
-            ],
-            "to": [
-              13.0,
-              4.3
-            ],
-            "width": 3
-          },
-          {
-            "kind": "text",
-            "at": [
-              13.6,
-              0.3,
-              10
-            ],
-            "text": "With mcp-app-kit",
-            "size": "caption",
-            "color": "#0F8B8D",
-            "bold": true
-          },
-          {
-            "kind": "rect",
-            "at": [
-              13.6,
-              1.3,
-              10,
-              1.6
-            ],
-            "fill": "soft",
-            "radius": 14,
-            "text": "Roll four dice for me",
-            "size": "body",
-            "color": "title"
-          },
-          {
-            "kind": "rect",
-            "at": [
-              13.6,
-              3.4,
-              10,
-              6.4
-            ],
-            "fill": "white",
-            "stroke": "#0F8B8D",
-            "stroke_width": 3,
-            "radius": 14
-          },
-          {
-            "kind": "text",
-            "at": [
-              14.3,
-              3.7,
-              4
-            ],
-            "text": "15",
-            "size": "display",
-            "color": "title",
-            "bold": true
-          },
-          {
-            "kind": "rect",
-            "at": [
-              14.3,
-              5.9,
-              1.3,
-              1.3
-            ],
-            "fill": "soft",
-            "stroke": "rule",
-            "radius": 6,
-            "text": "2",
-            "size": "heading",
-            "color": "title"
-          },
-          {
-            "kind": "rect",
-            "at": [
-              15.9,
-              5.9,
-              1.3,
-              1.3
-            ],
-            "fill": "soft",
-            "stroke": "rule",
-            "radius": 6,
-            "text": "4",
-            "size": "heading",
-            "color": "title"
-          },
-          {
-            "kind": "rect",
-            "at": [
-              17.5,
-              5.9,
-              1.3,
-              1.3
-            ],
-            "fill": "soft",
-            "stroke": "rule",
-            "radius": 6,
-            "text": "6",
-            "size": "heading",
-            "color": "title"
-          },
-          {
-            "kind": "rect",
-            "at": [
-              19.1,
-              5.9,
-              1.3,
-              1.3
-            ],
-            "fill": "soft",
-            "stroke": "rule",
-            "radius": 6,
-            "text": "3",
-            "size": "heading",
-            "color": "title"
-          },
-          {
-            "kind": "rect",
-            "at": [
-              14.3,
-              7.8,
-              3.6,
-              1.2
-            ],
-            "fill": "#0F8B8D",
-            "radius": 8,
-            "text": "Roll again",
-            "size": "body",
-            "color": "white"
-          },
-          {
-            "kind": "rect",
-            "at": [
-              18.3,
-              7.8,
-              3.6,
-              1.2
-            ],
-            "fill": "white",
-            "stroke": "rule",
-            "radius": 8,
-            "text": "Tell Claude",
-            "size": "body",
-            "color": "title"
-          },
-          {
-            "kind": "text",
-            "at": [
-              13.6,
-              10.3,
-              10
-            ],
-            "text": "The same tool answers with a page the user can click, inside the chat.",
-            "size": "body",
-            "color": "muted"
-          }
-        ]
-      }
-    },
-    {
-      "title": "From an empty folder to a page in the chat in five steps",
-      "subtitle": "Each step works before the next one exists, so you see the page from the first minute.",
-      "component": {
-        "type": "canvas",
-        "shapes": [
-          {
-            "kind": "line",
-            "from": [
-              0.6,
-              5.5
-            ],
-            "to": [
-              23.4,
-              5.5
-            ],
-            "arrow": false,
-            "color": "rule",
-            "width": 4
-          },
-          {
-            "kind": "rect",
-            "at": [
-              0.5,
-              1.6,
-              3.9999999999999996,
-              0.9
-            ],
-            "fill": "soft",
-            "radius": 6,
-            "text": "npx mcp-app-kit init",
-            "size": "caption",
-            "color": "accent"
-          },
-          {
-            "kind": "text",
-            "at": [
-              0.2,
-              3.1,
-              4.6
-            ],
-            "text": "Scaffold",
-            "size": "heading",
-            "color": "title",
-            "bold": true,
-            "align": "center"
-          },
-          {
-            "kind": "circle",
-            "at": [
-              2.5,
-              5.5
-            ],
-            "r": 0.32,
-            "fill": "accent",
-            "stroke": "white",
-            "stroke_width": 4,
-            "text": "1",
-            "size": "caption"
-          },
-          {
-            "kind": "text",
-            "at": [
-              0.4,
-              6.6,
-              4.199999999999999
-            ],
-            "text": "A working app in mock mode, before any server exists.",
-            "size": "body",
-            "color": "muted",
-            "align": "center"
-          },
-          {
-            "kind": "rect",
-            "at": [
-              5.1,
-              1.6,
-              3.9999999999999996,
-              0.9
-            ],
-            "fill": "soft",
-            "radius": 6,
-            "text": "npm run dev",
-            "size": "caption",
-            "color": "accent"
-          },
-          {
-            "kind": "text",
-            "at": [
-              4.8,
-              3.1,
-              4.6
-            ],
-            "text": "Try it like Claude",
-            "size": "heading",
-            "color": "title",
-            "bold": true,
-            "align": "center"
-          },
-          {
-            "kind": "circle",
-            "at": [
-              7.1,
-              5.5
-            ],
-            "r": 0.32,
-            "fill": "accent",
-            "stroke": "white",
-            "stroke_width": 4,
-            "text": "2",
-            "size": "caption"
-          },
-          {
-            "kind": "text",
-            "at": [
-              5.0,
-              6.6,
-              4.199999999999999
-            ],
-            "text": "The dev host runs a tool as the model would and shows the page.",
-            "size": "body",
-            "color": "muted",
-            "align": "center"
-          },
-          {
-            "kind": "rect",
-            "at": [
-              9.7,
-              1.6,
-              3.9999999999999996,
-              0.9
-            ],
-            "fill": "soft",
-            "radius": 6,
-            "text": "strict sandbox",
-            "size": "caption",
-            "color": "accent"
-          },
-          {
-            "kind": "text",
-            "at": [
-              9.399999999999999,
-              3.1,
-              4.6
-            ],
-            "text": "Real conditions",
-            "size": "heading",
-            "color": "title",
-            "bold": true,
-            "align": "center"
-          },
-          {
-            "kind": "circle",
-            "at": [
-              11.7,
-              5.5
-            ],
-            "r": 0.32,
-            "fill": "accent",
-            "stroke": "white",
-            "stroke_width": 4,
-            "text": "3",
-            "size": "caption"
-          },
-          {
-            "kind": "text",
-            "at": [
-              9.599999999999998,
-              6.6,
-              4.199999999999999
-            ],
-            "text": "The built file in a locked-down frame, rebuilt on every save.",
-            "size": "body",
-            "color": "muted",
-            "align": "center"
-          },
-          {
-            "kind": "rect",
-            "at": [
-              14.299999999999999,
-              1.6,
-              3.9999999999999996,
-              0.9
-            ],
-            "fill": "soft",
-            "radius": 6,
-            "text": "vite build",
-            "size": "caption",
-            "color": "accent"
-          },
-          {
-            "kind": "text",
-            "at": [
-              13.999999999999998,
-              3.1,
-              4.6
-            ],
-            "text": "One file",
-            "size": "heading",
-            "color": "title",
-            "bold": true,
-            "align": "center"
-          },
-          {
-            "kind": "circle",
-            "at": [
-              16.299999999999997,
-              5.5
-            ],
-            "r": 0.32,
-            "fill": "accent",
-            "stroke": "white",
-            "stroke_width": 4,
-            "text": "4",
-            "size": "caption"
-          },
-          {
-            "kind": "text",
-            "at": [
-              14.199999999999998,
-              6.6,
-              4.199999999999999
-            ],
-            "text": "Page, styles and bridge inlined. The dice example is 23 KB.",
-            "size": "body",
-            "color": "muted",
-            "align": "center"
-          },
-          {
-            "kind": "rect",
-            "at": [
-              18.9,
-              1.6,
-              3.9999999999999996,
-              0.9
-            ],
-            "fill": "#E3F4F4",
-            "radius": 6,
-            "text": "registerAppTool",
-            "size": "caption",
-            "color": "#0F8B8D"
-          },
-          {
-            "kind": "text",
-            "at": [
-              18.599999999999998,
-              3.1,
-              4.6
-            ],
-            "text": "In the chat",
-            "size": "heading",
-            "color": "title",
-            "bold": true,
-            "align": "center"
-          },
-          {
-            "kind": "circle",
-            "at": [
-              20.9,
-              5.5
-            ],
-            "r": 0.45,
-            "fill": "#0F8B8D",
-            "stroke": "white",
-            "stroke_width": 4,
-            "text": "5",
-            "size": "caption"
-          },
-          {
-            "kind": "text",
-            "at": [
-              18.799999999999997,
-              6.6,
-              4.199999999999999
-            ],
-            "text": "Your tool answers with the page.",
-            "size": "body",
-            "color": "muted",
-            "align": "center"
-          },
-          {
-            "kind": "text",
-            "at": [
-              0.6,
-              10.2,
-              23
-            ],
-            "size": "body",
-            "color": "title",
-            "text": "No connector to reconnect between changes. Browser tests run the same loop in CI."
-          }
-        ]
-      }
-    },
-    {
-      "title": "The page never touches a token",
-      "subtitle": "It runs in a sandbox inside the chat and asks the host for everything. Only the host talks to your server.",
-      "component": {
-        "type": "canvas",
-        "shapes": [
-          {
-            "kind": "rect",
-            "at": [
-              0.4,
-              0.3,
-              15.2,
-              10.2
-            ],
-            "fill": "soft",
-            "stroke": "title",
-            "stroke_width": 2,
-            "radius": 10
-          },
-          {
-            "kind": "text",
-            "at": [
-              1.0,
-              0.7,
-              9
-            ],
-            "text": "Claude or ChatGPT",
-            "size": "heading",
-            "color": "title",
-            "bold": true
-          },
-          {
-            "kind": "icon",
-            "id": "tok",
-            "at": [
-              12.1,
-              0.8
-            ],
-            "icon": "aws.gen.ssl-padlock",
-            "size": 56,
-            "label": "Your session"
-          },
-          {
-            "kind": "rect",
-            "at": [
-              1.4,
-              3.3,
-              13.2,
-              6.5
-            ],
-            "fill": "white",
-            "stroke": "#0F8B8D",
-            "stroke_width": 3,
-            "dashed": true,
-            "radius": 10
-          },
-          {
-            "kind": "text",
-            "at": [
-              2.0,
-              3.6,
-              12
-            ],
-            "text": "Sandboxed frame: no token, no network unless declared",
-            "size": "caption",
-            "color": "#0F8B8D",
-            "bold": true
-          },
-          {
-            "kind": "rect",
-            "id": "page",
-            "at": [
-              2.4,
-              4.9,
-              6.0,
-              4.0
-            ],
-            "fill": "#E3F4F4",
-            "radius": 8,
-            "text": "Your page",
-            "subtext": "plain TypeScript or React",
-            "size": "heading",
-            "color": "title"
-          },
-          {
-            "kind": "rect",
-            "id": "bridge",
-            "at": [
-              10.8,
-              4.9,
-              3.4,
-              4.0
-            ],
-            "fill": "white",
-            "stroke": "#0F8B8D",
-            "stroke_width": 2,
-            "radius": 8,
-            "text": "McpApp",
-            "subtext": "the bridge, 18 KB",
-            "size": "heading",
-            "color": "#0F8B8D"
-          },
-          {
-            "kind": "line",
-            "from": "page",
-            "to": "bridge"
-          },
-          {
-            "kind": "text",
-            "at": [
-              8.5,
-              6.05,
-              2.2
-            ],
-            "text": "call(), tell()",
-            "size": "small",
-            "color": "muted",
-            "align": "center"
-          },
-          {
-            "kind": "line",
-            "from": [
-              12.5,
-              4.9
-            ],
-            "to": [
-              12.5,
-              2.75
-            ],
-            "color": "#0F8B8D"
-          },
-          {
-            "kind": "text",
-            "at": [
-              12.75,
-              3.45,
-              3
-            ],
-            "text": "postMessage",
-            "size": "small",
-            "color": "#0F8B8D"
-          },
-          {
-            "kind": "icon",
-            "id": "srv",
-            "at": [
-              19.9,
-              2.9
-            ],
-            "icon": "aws.gen.server",
-            "size": 80,
-            "label": "Your MCP server",
-            "sublabel": "registerAppTool"
-          },
-          {
-            "kind": "line",
-            "from": [
-              15.6,
-              3.45
-            ],
-            "to": [
-              19.7,
-              3.45
-            ],
-            "width": 3
-          },
-          {
-            "kind": "text",
-            "at": [
-              15.8,
-              2.35,
-              4
-            ],
-            "text": "tools/call, as the user",
-            "size": "caption",
-            "color": "muted",
-            "align": "center"
-          },
-          {
-            "kind": "text",
-            "at": [
-              16.3,
-              6.8,
-              7.4
-            ],
-            "size": "body",
-            "color": "muted",
-            "text": "The host carries every call with the user's own session. Messages from any other window are ignored."
-          }
-        ]
-      }
-    }
-  ]
+ "title": "mcp-app-kit",
+ "theme": "paper",
+ "size": "1920x1080",
+ "pages": [
+  {
+   "view": "functional",
+   "title": "A tool answer you can *click*.",
+   "subtitle": "mcp-app-kit builds the small web pages that Claude and ChatGPT show inside the chat when your MCP tool runs.",
+   "why": "Text makes people ask again for every change. A page lets them act on the answer where it is, and **tell the model** what they did.",
+   "component": {
+    "type": "canvas",
+    "grid": "px",
+    "shapes": [
+     {
+      "kind": "glyph",
+      "id": "you",
+      "at": [
+       52,
+       54
+      ],
+      "name": "person",
+      "size": 80,
+      "label": "You",
+      "sublabel": "“roll four dice”",
+      "label_width": 220,
+      "label_size": 22
+     },
+     {
+      "kind": "glyph",
+      "id": "model",
+      "at": [
+       290,
+       54
+      ],
+      "name": "agent",
+      "size": 80,
+      "label": "Claude",
+      "sublabel": "calls roll_dice",
+      "label_width": 220,
+      "label_size": 22
+     },
+     {
+      "kind": "glyph",
+      "id": "server",
+      "at": [
+       528,
+       54
+      ],
+      "name": "server",
+      "size": 80,
+      "label": "Your server",
+      "sublabel": "text + data",
+      "label_width": 220,
+      "label_size": 22
+     },
+     {
+      "kind": "line",
+      "from": "you",
+      "to": "model"
+     },
+     {
+      "kind": "line",
+      "from": "model",
+      "to": "server"
+     },
+     {
+      "kind": "line",
+      "from": [
+       570,
+       54
+      ],
+      "to": [
+       720,
+       54
+      ],
+      "color": "accent",
+      "text": "the page"
+     },
+     {
+      "kind": "text",
+      "at": [
+       0,
+       236
+      ],
+      "text": "without an app",
+      "style": "label",
+      "color": "dim"
+     },
+     {
+      "kind": "rect",
+      "at": [
+       0,
+       266,
+       600,
+       62
+      ],
+      "fill": "surface",
+      "radius": 18
+     },
+     {
+      "kind": "text",
+      "at": [
+       28,
+       284,
+       560
+      ],
+      "text": "Rolled 2, 4, 6, 3 (total 15)",
+      "font": "mono",
+      "size": 20,
+      "color": "muted"
+     },
+     {
+      "kind": "text",
+      "at": [
+       0,
+       344,
+       600
+      ],
+      "text": "To roll again, the user asks again, and the model answers again.",
+      "size": 18,
+      "color": "muted"
+     },
+     {
+      "kind": "text",
+      "at": [
+       0,
+       424
+      ],
+      "text": "with mcp-app-kit",
+      "style": "label"
+     },
+     {
+      "kind": "badge",
+      "at": [
+       14,
+       471
+      ],
+      "n": 1
+     },
+     {
+      "kind": "text",
+      "at": [
+       44,
+       458,
+       560
+      ],
+      "text": "**The answer is a page**, sized to fit, in the host's light or dark theme.",
+      "size": 18,
+      "color": "muted"
+     },
+     {
+      "kind": "badge",
+      "at": [
+       14,
+       533
+      ],
+      "n": 2
+     },
+     {
+      "kind": "text",
+      "at": [
+       44,
+       520,
+       560
+      ],
+      "text": "**Roll again** calls your server's `reroll` through the host, as the signed-in user.",
+      "size": 18,
+      "color": "muted"
+     },
+     {
+      "kind": "badge",
+      "at": [
+       14,
+       595
+      ],
+      "n": 3
+     },
+     {
+      "kind": "text",
+      "at": [
+       44,
+       582,
+       560
+      ],
+      "text": "**Tell Claude** updates what the model knows, so its next turn matches the screen.",
+      "size": 18,
+      "color": "muted"
+     },
+     {
+      "kind": "badge",
+      "at": [
+       14,
+       657
+      ],
+      "n": 4
+     },
+     {
+      "kind": "text",
+      "at": [
+       44,
+       644,
+       560
+      ],
+      "text": "**The same page** runs in Claude and ChatGPT, and never holds a token.",
+      "size": 18,
+      "color": "muted"
+     },
+     {
+      "kind": "rect",
+      "at": [
+       720,
+       0,
+       1008,
+       640
+      ],
+      "fill": "surface",
+      "stroke": "rule",
+      "stroke_width": 2,
+      "radius": 26
+     },
+     {
+      "kind": "circle",
+      "at": [
+       754,
+       32
+      ],
+      "r": 7,
+      "fill": "danger"
+     },
+     {
+      "kind": "circle",
+      "at": [
+       776,
+       32
+      ],
+      "r": 7,
+      "fill": "dim"
+     },
+     {
+      "kind": "circle",
+      "at": [
+       798,
+       32
+      ],
+      "r": 7,
+      "fill": "dim"
+     },
+     {
+      "kind": "text",
+      "at": [
+       830,
+       20
+      ],
+      "text": "Claude",
+      "font": "mono",
+      "size": 16,
+      "color": "dim"
+     },
+     {
+      "kind": "rect",
+      "at": [
+       720,
+       62,
+       1008,
+       2
+      ],
+      "fill": "rule"
+     },
+     {
+      "kind": "rect",
+      "at": [
+       1356,
+       88,
+       340,
+       56
+      ],
+      "fill": "background",
+      "radius": 18,
+      "text": "Roll four dice.",
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "at": [
+       760,
+       168,
+       700
+      ],
+      "text": "Here's your roll. You can roll again from the app.",
+      "size": 20,
+      "color": "text"
+     },
+     {
+      "kind": "rect",
+      "at": [
+       760,
+       222,
+       936,
+       380
+      ],
+      "fill": "background",
+      "stroke": "accent",
+      "stroke_width": 3,
+      "glow": true,
+      "radius": 20
+     },
+     {
+      "kind": "text",
+      "at": [
+       786,
+       238
+      ],
+      "text": "ui://dice/app.html",
+      "font": "mono",
+      "size": 14,
+      "color": "dim"
+     },
+     {
+      "kind": "text",
+      "at": [
+       786,
+       270,
+       200
+      ],
+      "text": "15",
+      "font": "display",
+      "size": 132,
+      "color": "ink"
+     },
+     {
+      "kind": "rect",
+      "at": [
+       1010,
+       296,
+       86,
+       86
+      ],
+      "fill": "surface",
+      "stroke": "ink",
+      "stroke_width": 3,
+      "radius": 16,
+      "text": "2",
+      "size": 36
+     },
+     {
+      "kind": "rect",
+      "at": [
+       1116,
+       296,
+       86,
+       86
+      ],
+      "fill": "surface",
+      "stroke": "ink",
+      "stroke_width": 3,
+      "radius": 16,
+      "text": "4",
+      "size": 36
+     },
+     {
+      "kind": "rect",
+      "at": [
+       1222,
+       296,
+       86,
+       86
+      ],
+      "fill": "surface",
+      "stroke": "ink",
+      "stroke_width": 3,
+      "radius": 16,
+      "text": "6",
+      "size": 36
+     },
+     {
+      "kind": "rect",
+      "at": [
+       1328,
+       296,
+       86,
+       86
+      ],
+      "fill": "surface",
+      "stroke": "ink",
+      "stroke_width": 3,
+      "radius": 16,
+      "text": "3",
+      "size": 36
+     },
+     {
+      "kind": "text",
+      "at": [
+       1010,
+       400,
+       420
+      ],
+      "text": "d6 × 4 · total 15",
+      "font": "mono",
+      "size": 15,
+      "color": "dim"
+     },
+     {
+      "kind": "rect",
+      "at": [
+       786,
+       492,
+       220,
+       64
+      ],
+      "fill": "accent",
+      "radius": "pill",
+      "text": "Roll again",
+      "color": "background",
+      "size": 22
+     },
+     {
+      "kind": "rect",
+      "at": [
+       1026,
+       492,
+       220,
+       64
+      ],
+      "fill": "none",
+      "stroke": "ink",
+      "stroke_width": 2,
+      "radius": "pill",
+      "text": "Tell Claude",
+      "size": 22
+     },
+     {
+      "kind": "text",
+      "at": [
+       1290,
+       498,
+       380
+      ],
+      "text": "`reroll` is hidden from the model. Only the page calls it.",
+      "size": 16,
+      "color": "muted"
+     },
+     {
+      "kind": "badge",
+      "at": [
+       1696,
+       222
+      ],
+      "n": 1
+     },
+     {
+      "kind": "badge",
+      "at": [
+       1006,
+       492
+      ],
+      "n": 2
+     },
+     {
+      "kind": "badge",
+      "at": [
+       1246,
+       492
+      ],
+      "n": 3
+     },
+     {
+      "kind": "badge",
+      "at": [
+       1696,
+       32
+      ],
+      "n": 4
+     }
+    ]
+   }
+  },
+  {
+   "view": "hybrid",
+   "title": "One Vite page, one server call, *two hosts*.",
+   "subtitle": "Vite builds your page with the `McpApp` bridge inside; `registerAppTool` serves it beside the tool that opens it.",
+   "why": "You write an ordinary web page and an ordinary tool. The protocol, both hosts' metadata and the single-file build are **the kit's job, not yours**.",
+   "component": {
+    "type": "canvas",
+    "grid": "px",
+    "shapes": [
+     {
+      "kind": "rect",
+      "at": [
+       0,
+       0,
+       520,
+       450
+      ],
+      "fill": "surface",
+      "radius": 22
+     },
+     {
+      "kind": "text",
+      "at": [
+       32,
+       26
+      ],
+      "text": "src/main.ts · built by Vite",
+      "font": "mono",
+      "size": 16,
+      "color": "dim"
+     },
+     {
+      "kind": "text",
+      "at": [
+       32,
+       52,
+       460
+      ],
+      "text": "**Your page**",
+      "size": 26,
+      "color": "ink"
+     },
+     {
+      "kind": "text",
+      "at": [
+       32,
+       106,
+       470
+      ],
+      "text": "McpApp.init('dice', {\n  result: (r) => show(McpApp.data(r)),\n})\n\nawait *McpApp.json*('reroll', args)\n*McpApp.tell*('The user rolled 15')",
+      "font": "mono",
+      "size": 16,
+      "color": "text",
+      "leading": 1.55
+     },
+     {
+      "kind": "text",
+      "at": [
+       32,
+       318,
+       460
+      ],
+      "text": "With React: `useToolResult()`, `useCall('reroll')`, `useHostTheme()`.",
+      "size": 16,
+      "color": "muted"
+     },
+     {
+      "kind": "text",
+      "at": [
+       32,
+       392,
+       460
+      ],
+      "text": "*bridge* · window.McpApp · 18 KB, no dependencies",
+      "font": "mono",
+      "size": 14,
+      "color": "dim"
+     },
+     {
+      "kind": "line",
+      "from": [
+       520,
+       150
+      ],
+      "to": [
+       600,
+       150
+      ],
+      "color": "accent"
+     },
+     {
+      "kind": "rect",
+      "at": [
+       604,
+       0,
+       520,
+       450
+      ],
+      "fill": "surface",
+      "stroke": "accent",
+      "stroke_width": 4,
+      "glow": true,
+      "radius": 40
+     },
+     {
+      "kind": "text",
+      "at": [
+       644,
+       26
+      ],
+      "text": "Claude · ChatGPT",
+      "font": "mono",
+      "size": 16,
+      "color": "dim"
+     },
+     {
+      "kind": "text",
+      "at": [
+       644,
+       52,
+       440
+      ],
+      "text": "**The host**",
+      "size": 26,
+      "color": "ink"
+     },
+     {
+      "kind": "text",
+      "at": [
+       644,
+       110
+      ],
+      "text": "page → host",
+      "style": "label"
+     },
+     {
+      "kind": "text",
+      "at": [
+       644,
+       136,
+       450
+      ],
+      "text": "`ui/initialize` · `tools/call`\n`ui/update-model-context` · `ui/message`",
+      "font": "mono",
+      "size": 15,
+      "color": "text",
+      "leading": 1.6
+     },
+     {
+      "kind": "text",
+      "at": [
+       644,
+       220
+      ],
+      "text": "host → page",
+      "style": "label"
+     },
+     {
+      "kind": "text",
+      "at": [
+       644,
+       246,
+       450
+      ],
+      "text": "`…/tool-input` · `…/tool-result`\n`…/host-context-changed`",
+      "font": "mono",
+      "size": 15,
+      "color": "text",
+      "leading": 1.6
+     },
+     {
+      "kind": "text",
+      "at": [
+       644,
+       320,
+       440
+      ],
+      "text": "It draws the frame, carries every call **with the user's session**, and ignores messages from any other window.",
+      "size": 16,
+      "color": "muted"
+     },
+     {
+      "kind": "text",
+      "at": [
+       644,
+       396,
+       450
+      ],
+      "text": "*postMessage* ← your page · your server → *MCP*",
+      "font": "mono",
+      "size": 14,
+      "color": "dim"
+     },
+     {
+      "kind": "line",
+      "from": [
+       1124,
+       150
+      ],
+      "to": [
+       1204,
+       150
+      ],
+      "color": "accent"
+     },
+     {
+      "kind": "rect",
+      "at": [
+       1208,
+       0,
+       520,
+       450
+      ],
+      "fill": "surface",
+      "radius": 22
+     },
+     {
+      "kind": "text",
+      "at": [
+       1240,
+       26
+      ],
+      "text": "mcp-app-kit/server",
+      "font": "mono",
+      "size": 16,
+      "color": "dim"
+     },
+     {
+      "kind": "text",
+      "at": [
+       1240,
+       52,
+       460
+      ],
+      "text": "**Your MCP server**",
+      "size": 26,
+      "color": "ink"
+     },
+     {
+      "kind": "text",
+      "at": [
+       1240,
+       106,
+       470
+      ],
+      "text": "*registerAppTool*(server, {\n  name: 'roll_dice',\n  app: {\n    uri: 'ui://dice/app.html',\n    html, csp: { connectDomains: [] },\n  },\n  handler,\n})",
+      "font": "mono",
+      "size": 16,
+      "color": "text",
+      "leading": 1.55
+     },
+     {
+      "kind": "text",
+      "at": [
+       1240,
+       330,
+       460
+      ],
+      "text": "Writes the MCP Apps keys **and** the `openai/*` keys. `visibility: ['app']` hides `reroll` from the model.",
+      "size": 16,
+      "color": "muted"
+     },
+     {
+      "kind": "text",
+      "at": [
+       1240,
+       400,
+       460
+      ],
+      "text": "Python: *register_app_tool* for FastMCP, same JSON",
+      "font": "mono",
+      "size": 14,
+      "color": "dim"
+     },
+     {
+      "kind": "text",
+      "at": [
+       0,
+       506
+      ],
+      "text": "while you build · the dev host runs your page the way a host does",
+      "style": "label"
+     },
+     {
+      "kind": "rect",
+      "id": "st0",
+      "at": [
+       0,
+       548,
+       300,
+       64
+      ],
+      "radius": "pill",
+      "fill": "surface",
+      "text": "npx mcp-app-kit init",
+      "size": 18,
+      "color": "ink"
+     },
+     {
+      "kind": "text",
+      "at": [
+       0,
+       626,
+       300
+      ],
+      "text": "a working app",
+      "size": 16,
+      "color": "muted",
+      "align": "center"
+     },
+     {
+      "kind": "rect",
+      "id": "st1",
+      "at": [
+       352,
+       548,
+       300,
+       64
+      ],
+      "radius": "pill",
+      "fill": "surface",
+      "text": "npm run dev",
+      "size": 18,
+      "color": "ink"
+     },
+     {
+      "kind": "text",
+      "at": [
+       352,
+       626,
+       300
+      ],
+      "text": "mock tools answer",
+      "size": 16,
+      "color": "muted",
+      "align": "center"
+     },
+     {
+      "kind": "line",
+      "from": "st0",
+      "to": "st1",
+      "color": "line"
+     },
+     {
+      "kind": "rect",
+      "id": "st2",
+      "at": [
+       704,
+       548,
+       300,
+       64
+      ],
+      "radius": "pill",
+      "fill": "surface",
+      "text": "strict sandbox",
+      "size": 18,
+      "color": "ink"
+     },
+     {
+      "kind": "text",
+      "at": [
+       704,
+       626,
+       300
+      ],
+      "text": "the built file, as hosts run it",
+      "size": 16,
+      "color": "muted",
+      "align": "center"
+     },
+     {
+      "kind": "line",
+      "from": "st1",
+      "to": "st2",
+      "color": "line"
+     },
+     {
+      "kind": "rect",
+      "id": "st3",
+      "at": [
+       1056,
+       548,
+       300,
+       64
+      ],
+      "radius": "pill",
+      "fill": "surface",
+      "text": "vite build",
+      "size": 18,
+      "color": "ink"
+     },
+     {
+      "kind": "text",
+      "at": [
+       1056,
+       626,
+       300
+      ],
+      "text": "one 23 KB file",
+      "size": 16,
+      "color": "muted",
+      "align": "center"
+     },
+     {
+      "kind": "line",
+      "from": "st2",
+      "to": "st3",
+      "color": "line"
+     },
+     {
+      "kind": "rect",
+      "id": "st4",
+      "at": [
+       1408,
+       548,
+       300,
+       64
+      ],
+      "radius": "pill",
+      "fill": "accent",
+      "text": "registerAppTool",
+      "size": 18,
+      "color": "background"
+     },
+     {
+      "kind": "text",
+      "at": [
+       1408,
+       626,
+       300
+      ],
+      "text": "in the chat",
+      "size": 16,
+      "color": "accent",
+      "align": "center"
+     },
+     {
+      "kind": "line",
+      "from": "st3",
+      "to": "st4",
+      "color": "accent"
+     }
+    ]
+   }
+  },
+  {
+   "view": "technical",
+   "title": "The page runs in a *locked frame*.",
+   "subtitle": "JSON-RPC over `postMessage` out of a sandboxed, opaque-origin frame; MCP from the host to your server.",
+   "why": "Your page runs inside someone else's chat, beside their session. The frame and the bridge keep it to **what the user and your CSP allow**.",
+   "note": "Message names from bridge/bridge.js.",
+   "component": {
+    "type": "canvas",
+    "grid": "px",
+    "shapes": [
+     {
+      "kind": "rect",
+      "at": [
+       0,
+       0,
+       1180,
+       500
+      ],
+      "fill": "surface",
+      "stroke": "rule",
+      "stroke_width": 2,
+      "radius": 28
+     },
+     {
+      "kind": "text",
+      "at": [
+       30,
+       22
+      ],
+      "text": "host page · claude.ai, chatgpt.com",
+      "font": "mono",
+      "size": 15,
+      "color": "dim"
+     },
+     {
+      "kind": "rect",
+      "at": [
+       30,
+       70,
+       470,
+       400
+      ],
+      "fill": "background",
+      "stroke": "accent",
+      "stroke_width": 3,
+      "dashed": true,
+      "radius": 18,
+      "glow": true
+     },
+     {
+      "kind": "text",
+      "at": [
+       58,
+       90,
+       420
+      ],
+      "text": "sandbox=\"allow-scripts\" · opaque origin",
+      "font": "mono",
+      "size": 14,
+      "color": "accent"
+     },
+     {
+      "kind": "text",
+      "at": [
+       58,
+       130,
+       420
+      ],
+      "text": "**Your page**",
+      "size": 26,
+      "color": "ink"
+     },
+     {
+      "kind": "text",
+      "at": [
+       58,
+       180,
+       420
+      ],
+      "text": "bridge.js · `window.McpApp`\nCSP connect-src: only `connectDomains`\nno cookies, no host storage, no token",
+      "font": "mono",
+      "size": 15,
+      "color": "text",
+      "leading": 1.75
+     },
+     {
+      "kind": "glyph",
+      "at": [
+       420,
+       392
+      ],
+      "name": "window",
+      "size": 74,
+      "color": "ink",
+      "fill": "surface"
+     },
+     {
+      "kind": "text",
+      "at": [
+       540,
+       74
+      ],
+      "text": "page → host",
+      "style": "label"
+     },
+     {
+      "kind": "line",
+      "from": [
+       500,
+       108
+      ],
+      "to": [
+       860,
+       108
+      ],
+      "color": "accent"
+     },
+     {
+      "kind": "text",
+      "at": [
+       540,
+       124,
+       300
+      ],
+      "text": "`ui/initialize`\n`tools/call` · `resources/read`\n`ui/update-model-context`\n`ui/message` · `ui/open-link`\n`…/size-changed`",
+      "font": "mono",
+      "size": 14,
+      "color": "text",
+      "leading": 1.6
+     },
+     {
+      "kind": "text",
+      "at": [
+       540,
+       296
+      ],
+      "text": "host → page",
+      "style": "label"
+     },
+     {
+      "kind": "line",
+      "from": [
+       860,
+       330
+      ],
+      "to": [
+       500,
+       330
+      ],
+      "color": "line"
+     },
+     {
+      "kind": "text",
+      "at": [
+       540,
+       346,
+       300
+      ],
+      "text": "`…/tool-input` · `…/tool-result`\n`…/host-context-changed`\n`…/tool-cancelled` · teardown",
+      "font": "mono",
+      "size": 14,
+      "color": "text",
+      "leading": 1.6
+     },
+     {
+      "kind": "text",
+      "at": [
+       540,
+       450,
+       320
+      ],
+      "text": "JSON-RPC 2.0 over postMessage",
+      "font": "mono",
+      "size": 13,
+      "color": "dim"
+     },
+     {
+      "kind": "rect",
+      "id": "host",
+      "at": [
+       870,
+       90,
+       280,
+       330
+      ],
+      "fill": "background",
+      "stroke": "ink",
+      "stroke_width": 2,
+      "radius": 18
+     },
+     {
+      "kind": "glyph",
+      "at": [
+       1010,
+       170
+      ],
+      "name": "lock",
+      "size": 76,
+      "color": "ink",
+      "fill": "surface"
+     },
+     {
+      "kind": "text",
+      "at": [
+       884,
+       236,
+       252
+      ],
+      "text": "**The host**\nholds the session and the token",
+      "size": 18,
+      "color": "muted",
+      "align": "center"
+     },
+     {
+      "kind": "text",
+      "at": [
+       884,
+       330,
+       252
+      ],
+      "text": "the only window\nthe page answers",
+      "font": "mono",
+      "size": 14,
+      "color": "dim",
+      "align": "center"
+     },
+     {
+      "kind": "glyph",
+      "id": "server",
+      "at": [
+       1540,
+       254
+      ],
+      "name": "server",
+      "size": 110,
+      "label": "Your MCP server",
+      "sublabel": "HTTP or stdio"
+     },
+     {
+      "kind": "line",
+      "from": [
+       1150,
+       254
+      ],
+      "to": [
+       1474,
+       254
+      ],
+      "color": "accent",
+      "text": "tools/call · as the user"
+     },
+     {
+      "kind": "text",
+      "at": [
+       1350,
+       400,
+       380
+      ],
+      "text": "The page reaches your server only through the host, with the user's own session.",
+      "size": 16,
+      "color": "muted",
+      "align": "center"
+     },
+     {
+      "kind": "text",
+      "at": [
+       0,
+       548
+      ],
+      "text": "lessons built into the bridge",
+      "style": "label"
+     },
+     {
+      "kind": "text",
+      "at": [
+       0,
+       584,
+       400
+      ],
+      "text": "**Only the parent may answer.** Messages from any other window are ignored, so another frame can't resolve your calls.",
+      "size": 17,
+      "color": "muted"
+     },
+     {
+      "kind": "text",
+      "at": [
+       440,
+       584,
+       400
+      ],
+      "text": "**Measure at max-content**, on the next frame, so the page can grow past its first size.",
+      "size": 17,
+      "color": "muted"
+     },
+     {
+      "kind": "text",
+      "at": [
+       880,
+       584,
+       400
+      ],
+      "text": "**el() sets text, never markup**, so data from a tool can't become HTML.",
+      "size": 17,
+      "color": "muted"
+     },
+     {
+      "kind": "text",
+      "at": [
+       1320,
+       584,
+       400
+      ],
+      "text": "**probe(), not feature tests.** A sandbox can block WebAssembly or workers that exist on paper.",
+      "size": 17,
+      "color": "muted"
+     }
+    ]
+   }
+  }
+ ]
 }
