@@ -5,9 +5,9 @@
  "pages": [
   {
    "view": "functional",
-   "title": "A tool answer you can *click*.",
-   "subtitle": "mcp-app-kit builds the small web pages that Claude and ChatGPT show inside the chat when your MCP tool runs.",
-   "why": "Text makes people ask again for every change. A page lets them act on the answer where it is, and **tell the model** what they did.",
+   "title": "mcp-app-kit lets an MCP tool answer with a *web page*.",
+   "subtitle": "A toolkit for MCP servers, the programs that give Claude and ChatGPT tools. When a tool runs, the chat can show a small web page you built, alongside the text reply.",
+   "why": "With text alone, the user asks again to change anything. With a page, they can act on the answer where it is, and the page can **tell the model** what they did.",
    "component": {
     "type": "canvas",
     "grid": "px",
@@ -145,7 +145,7 @@
        458,
        560
       ],
-      "text": "**The answer is a page**, sized to fit, in the host's light or dark theme.",
+      "text": "**The answer can be a page**, sized to fit, in the chat's light or dark theme.",
       "size": 18,
       "color": "muted"
      },
@@ -202,7 +202,7 @@
        644,
        560
       ],
-      "text": "**The same page** runs in Claude and ChatGPT, and never holds a token.",
+      "text": "**The same page** works in Claude and ChatGPT. Its calls go through the chat app, so it needs no token of its own.",
       "size": 18,
       "color": "muted"
      },
@@ -436,7 +436,7 @@
        498,
        380
       ],
-      "text": "`reroll` is hidden from the model. Only the page calls it.",
+      "text": "`reroll` is hidden from the model, so the page calls it and Claude doesn't.",
       "size": 16,
       "color": "muted"
      },
@@ -477,9 +477,9 @@
   },
   {
    "view": "hybrid",
-   "title": "One Vite page, one server call, *two hosts*.",
-   "subtitle": "Vite builds your page with the `McpApp` bridge inside; `registerAppTool` serves it beside the tool that opens it.",
-   "why": "You write an ordinary web page and an ordinary tool. The protocol, both hosts' metadata and the single-file build are **the kit's job, not yours**.",
+   "title": "How mcp-app-kit connects your page, the chat and *your server*.",
+   "subtitle": "Vite builds your page with the `McpApp` bridge inside. The host, the chat app (Claude or ChatGPT), shows it and relays its calls. `registerAppTool` serves it next to the tool that opens it.",
+   "why": "You write a web page and a tool. The kit handles the message protocol, the metadata both hosts read, and the single-file build.",
    "component": {
     "type": "canvas",
     "grid": "px",
@@ -652,7 +652,7 @@
        320,
        440
       ],
-      "text": "It draws the frame, carries every call **with the user's session**, and ignores messages from any other window.",
+      "text": "It shows the page in a frame and makes the page's calls **with the user's session**.",
       "size": 16,
       "color": "muted"
      },
@@ -922,9 +922,9 @@
   },
   {
    "view": "technical",
-   "title": "The page runs in a *locked frame*.",
-   "subtitle": "JSON-RPC over `postMessage` out of a sandboxed, opaque-origin frame; MCP from the host to your server.",
-   "why": "Your page runs inside someone else's chat, beside their session. The frame and the bridge keep it to **what the user and your CSP allow**.",
+   "title": "How the page runs: in a *sandboxed frame*, through the host.",
+   "subtitle": "The page sends JSON-RPC messages to the host, the chat app, with `postMessage`. The host calls your server over MCP.",
+   "why": "The page runs inside someone else's chat, next to their session. The sandbox, your CSP and the bridge limit **what it can reach**.",
    "note": "Message names from bridge/bridge.js.",
    "component": {
     "type": "canvas",
@@ -999,7 +999,7 @@
        180,
        420
       ],
-      "text": "bridge.js · `window.McpApp`\nCSP connect-src: only `connectDomains`\nno cookies, no host storage, no token",
+      "text": "bridge.js · `window.McpApp`\nnetwork: the domains in `connectDomains`\nno access to the host's cookies or storage",
       "font": "mono",
       "size": 15,
       "color": "text",
@@ -1128,7 +1128,7 @@
        236,
        252
       ],
-      "text": "**The host**\nholds the session and the token",
+      "text": "**The host**\nholds the user's session and token",
       "size": 18,
       "color": "muted",
       "align": "center"
@@ -1140,7 +1140,7 @@
        330,
        252
       ],
-      "text": "the only window\nthe page answers",
+      "text": "the window the\nbridge listens to",
       "font": "mono",
       "size": 14,
       "color": "dim",
@@ -1178,7 +1178,7 @@
        400,
        380
       ],
-      "text": "The page reaches your server only through the host, with the user's own session.",
+      "text": "The page's tool calls go through the host, with the user's session.",
       "size": 16,
       "color": "muted",
       "align": "center"
@@ -1199,7 +1199,7 @@
        584,
        400
       ],
-      "text": "**Only the parent may answer.** Messages from any other window are ignored, so another frame can't resolve your calls.",
+      "text": "**Replies come from the parent window.** The bridge ignores other windows, so another frame can't resolve your calls.",
       "size": 17,
       "color": "muted"
      },
@@ -1221,7 +1221,7 @@
        584,
        400
       ],
-      "text": "**el() sets text, never markup**, so data from a tool can't become HTML.",
+      "text": "**el() sets text, not markup**, so data from a tool doesn't become HTML.",
       "size": 17,
       "color": "muted"
      },

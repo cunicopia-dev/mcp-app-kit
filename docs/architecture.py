@@ -27,10 +27,10 @@ def line(a, b, **kw):
 # ---------------------------------------------------------------- functional
 def functional():
     jobs = [
-        "**The answer is a page**, sized to fit, in the host's light or dark theme.",
+        "**The answer can be a page**, sized to fit, in the chat's light or dark theme.",
         "**Roll again** calls your server's `reroll` through the host, as the signed-in user.",
         "**Tell Claude** updates what the model knows, so its next turn matches the screen.",
-        "**The same page** runs in Claude and ChatGPT, and never holds a token.",
+        "**The same page** works in Claude and ChatGPT. Its calls go through the chat app, so it needs no token of its own.",
     ]
     s = [
         {"kind": "glyph", "id": "you", "at": [52, 54], "name": "person", "size": 80, "label": "You",
@@ -70,7 +70,7 @@ def functional():
          "color": "background", "size": 22},
         {"kind": "rect", "at": [1026, 492, 220, 64], "fill": "none", "stroke": "ink", "stroke_width": 2, "radius": "pill",
          "text": "Tell Claude", "size": 22},
-        T([1290, 498, 380], "`reroll` is hidden from the model. Only the page calls it.", size=16, color="muted"),
+        T([1290, 498, 380], "`reroll` is hidden from the model, so the page calls it and Claude doesn't.", size=16, color="muted"),
         {"kind": "badge", "at": [1696, 222], "n": 1},
         {"kind": "badge", "at": [1006, 492], "n": 2},
         {"kind": "badge", "at": [1246, 492], "n": 3},
@@ -78,9 +78,9 @@ def functional():
     ]
     return {
         "view": "functional",
-        "title": "A tool answer you can *click*.",
-        "subtitle": "mcp-app-kit builds the small web pages that Claude and ChatGPT show inside the chat when your MCP tool runs.",
-        "why": "Text makes people ask again for every change. A page lets them act on the answer where it is, and **tell the model** what they did.",
+        "title": "mcp-app-kit lets an MCP tool answer with a *web page*.",
+        "subtitle": "A toolkit for MCP servers, the programs that give Claude and ChatGPT tools. When a tool runs, the chat can show a small web page you built, alongside the text reply.",
+        "why": "With text alone, the user asks again to change anything. With a page, they can act on the answer where it is, and the page can **tell the model** what they did.",
         "component": {"type": "canvas", "grid": "px", "shapes": s},
     }
 
@@ -114,7 +114,7 @@ def hybrid():
         label([644, 220], "host → page"),
         T([644, 246, 450], "`…/tool-input` · `…/tool-result`\n`…/host-context-changed`", font="mono", size=15,
           color="text", leading=1.6),
-        T([644, 320, 440], "It draws the frame, carries every call **with the user's session**, and ignores messages from any other window.",
+        T([644, 320, 440], "It shows the page in a frame and makes the page's calls **with the user's session**.",
           size=16, color="muted"),
         T([644, 396, 450], "*postMessage* ← your page · your server → *MCP*", font="mono", size=14, color="dim"),
         line([1124, 150], [1204, 150], color="accent"),
@@ -139,9 +139,9 @@ def hybrid():
             s.append(line(f"st{i - 1}", f"st{i}", color="accent" if last else "line"))
     return {
         "view": "hybrid",
-        "title": "One Vite page, one server call, *two hosts*.",
-        "subtitle": "Vite builds your page with the `McpApp` bridge inside; `registerAppTool` serves it beside the tool that opens it.",
-        "why": "You write an ordinary web page and an ordinary tool. The protocol, both hosts' metadata and the single-file build are **the kit's job, not yours**.",
+        "title": "How mcp-app-kit connects your page, the chat and *your server*.",
+        "subtitle": "Vite builds your page with the `McpApp` bridge inside. The host, the chat app (Claude or ChatGPT), shows it and relays its calls. `registerAppTool` serves it next to the tool that opens it.",
+        "why": "You write a web page and a tool. The kit handles the message protocol, the metadata both hosts read, and the single-file build.",
         "component": {"type": "canvas", "grid": "px", "shapes": s},
     }
 
@@ -149,9 +149,9 @@ def hybrid():
 # ---------------------------------------------------------------- technical
 def technical():
     lessons = [
-        "**Only the parent may answer.** Messages from any other window are ignored, so another frame can't resolve your calls.",
+        "**Replies come from the parent window.** The bridge ignores other windows, so another frame can't resolve your calls.",
         "**Measure at max-content**, on the next frame, so the page can grow past its first size.",
-        "**el() sets text, never markup**, so data from a tool can't become HTML.",
+        "**el() sets text, not markup**, so data from a tool doesn't become HTML.",
         "**probe(), not feature tests.** A sandbox can block WebAssembly or workers that exist on paper.",
     ]
     s = [
@@ -162,7 +162,7 @@ def technical():
          "dashed": True, "radius": 18, "glow": True},
         T([58, 90, 420], "sandbox=\"allow-scripts\" · opaque origin", font="mono", size=14, color="accent"),
         T([58, 130, 420], "**Your page**", size=26, color="ink"),
-        T([58, 180, 420], "bridge.js · `window.McpApp`\nCSP connect-src: only `connectDomains`\nno cookies, no host storage, no token",
+        T([58, 180, 420], "bridge.js · `window.McpApp`\nnetwork: the domains in `connectDomains`\nno access to the host's cookies or storage",
           font="mono", size=15, color="text", leading=1.75),
         {"kind": "glyph", "at": [420, 392], "name": "window", "size": 74, "color": "ink", "fill": "surface"},
         # messages across the boundary
@@ -179,13 +179,13 @@ def technical():
         {"kind": "rect", "id": "host", "at": [870, 90, 280, 330], "fill": "background", "stroke": "ink", "stroke_width": 2,
          "radius": 18},
         {"kind": "glyph", "at": [1010, 170], "name": "lock", "size": 76, "color": "ink", "fill": "surface"},
-        T([884, 236, 252], "**The host**\nholds the session and the token", size=18, color="muted", align="center"),
-        T([884, 330, 252], "the only window\nthe page answers", font="mono", size=14, color="dim", align="center"),
+        T([884, 236, 252], "**The host**\nholds the user's session and token", size=18, color="muted", align="center"),
+        T([884, 330, 252], "the window the\nbridge listens to", font="mono", size=14, color="dim", align="center"),
         # your server, reached only through the host
         {"kind": "glyph", "id": "server", "at": [1540, 254], "name": "server", "size": 110, "label": "Your MCP server",
          "sublabel": "HTTP or stdio"},
         line([1150, 254], [1474, 254], color="accent", text="tools/call · as the user"),
-        T([1350, 400, 380], "The page reaches your server only through the host, with the user's own session.",
+        T([1350, 400, 380], "The page's tool calls go through the host, with the user's session.",
           size=16, color="muted", align="center"),
         label([0, 548], "lessons built into the bridge"),
     ]
@@ -193,9 +193,9 @@ def technical():
         s.append(T([440 * i, 584, 400], l, size=17, color="muted"))
     return {
         "view": "technical",
-        "title": "The page runs in a *locked frame*.",
-        "subtitle": "JSON-RPC over `postMessage` out of a sandboxed, opaque-origin frame; MCP from the host to your server.",
-        "why": "Your page runs inside someone else's chat, beside their session. The frame and the bridge keep it to **what the user and your CSP allow**.",
+        "title": "How the page runs: in a *sandboxed frame*, through the host.",
+        "subtitle": "The page sends JSON-RPC messages to the host, the chat app, with `postMessage`. The host calls your server over MCP.",
+        "why": "The page runs inside someone else's chat, next to their session. The sandbox, your CSP and the bridge limit **what it can reach**.",
         "note": "Message names from bridge/bridge.js.",
         "component": {"type": "canvas", "grid": "px", "shapes": s},
     }
