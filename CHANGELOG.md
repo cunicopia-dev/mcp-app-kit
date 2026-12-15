@@ -1,5 +1,29 @@
 # Changelog
 
+## Python 0.1.0
+
+The first release of the Python package (`pip install mcp-app-kit`, in
+`python/`). It holds the server helpers for Python MCP servers: FastMCP in
+mcp 1.26 or later, and `MCPServer` in mcp 2.x. The page side stays on npm.
+
+- `register_app`, `register_app_tool` (registers the page once when tools share
+  it; works as a decorator), `ui_meta`, `resource_meta`, `app_listing`,
+  `app_contents`, `ui_capability`, `with_bridge`, `bridge_source`, `base_css`,
+  `APP_MIME` and `UI_EXTENSION`. They write the same JSON as
+  `mcp-app-kit/server` 0.2.0, the flat `ui/resourceUri` key and the `openai/*`
+  keys included.
+- The wheel carries `bridge/bridge.js` and `bridge/base.css` from the
+  repository at build time. Nothing is copied into `python/`.
+- A parity test runs the same app on the Node and Python helpers, reads both
+  servers through MCP clients over stdio, and compares `resources/list`,
+  `resources/read` and `tools/list`. CI runs it on Python 3.10 and 3.13 with
+  mcp 1.x and 2.x.
+- `examples/dice-python` is the dice example's server in Python. The browser
+  tests run the dice page in the dev host against it, in dev mode and in strict
+  mode.
+- `publish-python.yml` publishes tags like `py-v0.1.0` to PyPI with trusted
+  publishing.
+
 ## 0.2.0
 
 ### Protocol
